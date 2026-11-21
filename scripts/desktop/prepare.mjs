@@ -1,7 +1,7 @@
 // Prepara o que o instalador do Windows leva: o texto de licença (licença do app em português + avisos de terceiros) e o motor
 // do VOICEVOX. Roda antes do `tauri build` (npm run desktop:build) e no CI. Uso: node scripts/desktop/prepare.mjs
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,6 +35,10 @@ function main() {
   const text = `﻿${buildLicenseText(license, notice).replace(/\r?\n/g, '\r\n')}`;
   writeFileSync(join(out, 'LICENCA.txt'), text, 'utf8');
   console.log('[desktop] licença do instalador gerada em desktop/src-tauri/installer/LICENCA.txt');
+
+  // O banco de frases do celular (o mesmo arquivo) segue para dentro do instalador, aberto só para leitura pelo app.
+  copyFileSync(join(root, 'assets', 'sentences.db'), join(root, 'desktop', 'src-tauri', 'resources', 'sentences.db'));
+  console.log('[desktop] banco de frases copiado para resources/sentences.db');
 
   const engine = join(root, 'desktop', 'src-tauri', 'resources', 'voicevox', 'voicevox_core.dll');
   if (!existsSync(engine)) {

@@ -70,7 +70,8 @@
       }
     },
     "resources": {
-      "resources/voicevox/": "voicevox/"
+      "resources/voicevox/": "voicevox/",
+      "resources/sentences.db": "sentences.db"
     }
   }
 }

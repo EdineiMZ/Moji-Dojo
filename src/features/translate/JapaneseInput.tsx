@@ -5,10 +5,11 @@ import { FlickPad } from '@/features/keyboard/FlickPad';
 import { useSettingsStore } from '@/store';
 import type { TypingInput } from '@/store/settingsStore';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
+import { isWebPlatform } from '@/theme/desktop';
 
 const INPUTS = [
   { value: 'pad' as const, label: 'Teclado do app' },
-  { value: 'system' as const, label: 'Teclado do dispositivo' },
+  { value: 'system' as const, label: isWebPlatform ? 'Teclado do computador' : 'Teclado do dispositivo' },
 ];
 
 interface JapaneseInputProps {

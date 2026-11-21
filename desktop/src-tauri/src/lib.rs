@@ -1,4 +1,5 @@
 mod secrets;
+mod sentences;
 mod voicevox;
 
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -79,8 +80,10 @@ pub fn run() {
     builder
         .manage(voicevox::VoicevoxState::default())
         .manage(CloseToTray::default())
+        .manage(sentences::SentencesState::default())
         .invoke_handler(tauri::generate_handler![
             set_close_to_tray,
+            sentences::sentences_query,
             secrets::secret_get,
             secrets::secret_set,
             secrets::secret_remove,

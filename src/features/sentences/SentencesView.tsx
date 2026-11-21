@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
 import { AppText, Button, Card, ChipRow, Mascot, useScrollIntoView } from '@/components';
 import { ExampleRow } from '@/features/phrases/ExampleRow';
 import { JapaneseInput } from '@/features/translate/JapaneseInput';
+import { SentenceDbProvider, useSentenceDb } from '@/platform/sentencesDb';
 import { useProgressStore } from '@/store';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
 import { newWords, PAGE_SIZE, randomSentences, searchSentences, toExample, type SearchMode, type SentenceRow } from './query';
@@ -13,24 +13,21 @@ const MODES = [
   { value: 'pt' as const, label: 'Em português' },
 ];
 
-/** O nome muda quando o banco muda: o expo-sqlite só copia o arquivo do app se ainda não existir um com esse nome. */
-const DATABASE = 'sentences-v1.db';
-
 /**
  * Explorar frases: 28 mil frases de falantes do Tatoeba com tradução em português, escolhidas para o nível do app.
  * O banco vem dentro do app (nada de servidor); a busca é por palavra, em japonês ou em português.
  */
 export function SentencesView() {
   return (
-    <SQLiteProvider databaseName={DATABASE} assetSource={{ assetId: require('../../../assets/sentences.db') }}>
+    <SentenceDbProvider>
       <Explorer />
-    </SQLiteProvider>
+    </SentenceDbProvider>
   );
 }
 
 function Explorer() {
   const { colors } = useTheme();
-  const db = useSQLiteContext();
+  const db = useSentenceDb();
   const scrollIntoView = useScrollIntoView();
   const inputRef = useRef<TextInput>(null);
   const myPhrases = useProgressStore((s) => s.myPhrases);

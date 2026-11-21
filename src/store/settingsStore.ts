@@ -1,3 +1,4 @@
+import { isWebPlatform } from '@/theme/desktop';
 import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import { DEFAULT_AI, EMPTY_USAGE, addUsage, sanitizeAi, sanitizeUsage, type AiSettings, type AiUsage } from '@/features/ai/settings';
@@ -137,7 +138,8 @@ export const DEFAULT_SETTINGS: SettingsData = {
   romajiMode: 'always',
   showKanji: false,
   furiganaMode: 'always',
-  typingInput: 'pad',
+  // No computador o teclado de verdade (com o IME japonês) é o ponto de partida; no celular, o teclado de flick do app.
+  typingInput: isWebPlatform ? 'system' : 'pad',
   voiceId: null,
   voiceEngine: 'system',
   voicevoxStyle: DEFAULT_VOICEVOX_STYLE,

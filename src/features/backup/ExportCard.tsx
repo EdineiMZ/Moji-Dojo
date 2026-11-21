@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Share, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
+import { files } from '@/platform/files';
 import { AppText, Bold, Button, Card } from '@/components';
 import { useProgressStore } from '@/store';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
@@ -44,7 +45,7 @@ export function ExportCard() {
   const share = () => {
     if (!code) return;
     // Fechar a folha de compartilhar sem escolher nada não é erro; qualquer falha deixa o código na tela para copiar.
-    Share.share({ message: code }).catch(() => undefined);
+    files.shareText(code).catch(() => undefined);
   };
 
   return (

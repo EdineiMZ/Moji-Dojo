@@ -1,24 +1,12 @@
-import Storage from 'expo-sqlite/kv-store';
+import { kvStorage } from '@/platform/storage';
 import { createAiStore } from '@/features/ai/aiStore';
 import { setRetention } from '@/features/review/retention';
 import { setFeedbackPrefs } from '@/lib/feedbackPrefs';
-import { LEGACY_STORAGE_KEYS, withLegacyKeys, type SyncStorage } from './legacyKeys';
+import { LEGACY_STORAGE_KEYS, withLegacyKeys } from './legacyKeys';
 import { createProgressStore } from './progressStore';
 import { createSettingsStore } from './settingsStore';
 
-/**
- * Armazenamento em SQLite (expo-sqlite/kv-store). Usa a API síncrona, então os dados já
- * estão carregados na primeira renderização, sem tela "zerada".
- */
-const kvStorage: SyncStorage = {
-  getItem: (name) => Storage.getItemSync(name),
-  setItem: (name, value) => Storage.setItemSync(name, value),
-  removeItem: (name) => {
-    Storage.removeItemSync(name);
-  },
-};
-
-/** O mesmo armazenamento, lendo também as chaves de antes da troca de nome do app. */
+/** Armazenamento da plataforma (SQLite no celular, ver `@/platform/storage`), lendo também as chaves de antes da troca de nome do app. */
 const storage = withLegacyKeys(kvStorage, LEGACY_STORAGE_KEYS);
 
 /** Store de progresso do app (srs, lições, estatísticas e dias de estudo). */

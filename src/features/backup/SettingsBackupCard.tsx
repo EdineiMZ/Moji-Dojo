@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Share, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
+import { files } from '@/platform/files';
 import { AppText, Bold, Button, Card, useScrollIntoView } from '@/components';
 import { useSettingsStore } from '@/store';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
@@ -55,7 +56,7 @@ export function SettingsBackupCard() {
       ) : (
         <>
           <TextInput readOnly multiline selectTextOnFocus value={code} accessibilityLabel="Código das configurações" style={input} />
-          <Button label="Compartilhar código" onPress={() => void Share.share({ message: code }).catch(() => undefined)} />
+          <Button label="Compartilhar código" onPress={() => void files.shareText(code).catch(() => undefined)} />
           <Button label="Fechar" variant="ghost" onPress={() => setCode(null)} />
         </>
       )}

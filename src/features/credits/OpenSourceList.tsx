@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { openLink } from '@/platform/links';
 import { AppText, Bold, Button, Collapsible, PressableScale } from '@/components';
 import { NOTICE_TEXTS, OPEN_SOURCE, type OpenSourceItem } from '@/content/openSource';
 import { spacing, useTheme } from '@/theme';
@@ -30,7 +31,7 @@ function Row({ item }: { item: OpenSourceItem }) {
               {NOTICE_TEXTS[item.text]}
             </AppText>
           ) : null}
-          {link ? <Button label="Abrir a página dos termos" variant="soft" onPress={() => void Linking.openURL(link)} /> : null}
+          {link ? <Button label="Abrir a página dos termos" variant="soft" onPress={() => openLink(link)} /> : null}
         </>
       ) : null}
     </View>

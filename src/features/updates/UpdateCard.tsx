@@ -2,7 +2,7 @@ import { StyleSheet, Switch, View } from 'react-native';
 import { AppText, Button, Card } from '@/components';
 import { useSettingsStore } from '@/store';
 import { spacing, useTheme } from '@/theme';
-import { openLink } from './UpdateBanner';
+import { openLink } from '@/platform/links';
 import { installedVersion, runUpdateCheck, useUpdateStore } from './updateStore';
 
 const MESSAGES = {

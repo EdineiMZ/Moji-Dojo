@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Linking, StyleSheet, Switch, TextInput, View } from 'react-native';
+import { StyleSheet, Switch, TextInput, View } from 'react-native';
+import { openLink } from '@/platform/links';
 import { AppText, Bold, Button, Card, ChipRow } from '@/components';
 import { useNow } from '@/hooks/useNow';
 import { useAiStore, useSettingsStore } from '@/store';
@@ -176,7 +177,7 @@ export function AiSettingsCard() {
             A chave fica no armazenamento seguro do Android, só neste aparelho. Ela <Bold>não entra no backup</Bold> nem é enviada a ninguém além de {isCustom ? 'do servidor que você informou' : info.label.split(' ')[0]}.
           </AppText>
           {isCustom ? null : (
-            <AppText variant="caption" color="primary" accessibilityRole="link" onPress={() => void Linking.openURL(info.keyUrl)} style={styles.link}>
+            <AppText variant="caption" color="primary" accessibilityRole="link" onPress={() => openLink(info.keyUrl)} style={styles.link}>
               Criar uma chave: {info.keyUrl.replace('https://', '')}
             </AppText>
           )}

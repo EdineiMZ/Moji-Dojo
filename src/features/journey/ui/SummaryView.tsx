@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Share, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { files } from '@/platform/files';
 import { AppText, Bold, Button, Card, ChipRow } from '@/components';
 import { useNow } from '@/hooks/useNow';
 import { streakDays } from '@/features/streak/days';
@@ -64,7 +65,7 @@ export function SummaryView() {
   const share = () => {
     const message = shareText({ title, summary, streak, level, levelTitle: titleFor(level), petals: journey.petals });
     // Fechar a folha de compartilhar sem escolher nada não é erro.
-    Share.share({ message }).catch(() => setNotice('Não foi possível abrir o compartilhamento.'));
+    files.shareText(message).catch(() => setNotice('Não foi possível abrir o compartilhamento.'));
   };
 
   return (

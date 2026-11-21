@@ -1,11 +1,11 @@
-import Constants from 'expo-constants';
 import { create } from 'zustand';
+import { appInfo } from '@/platform/appInfo';
 import { useSettingsStore } from '@/store';
 import { checkForUpdate, type ReleaseInfo, type UpdateResult } from './release';
 import { isCheckDue } from './settings';
 
 /** Versão instalada, lida do app.json. */
-export const installedVersion = (): string => Constants.expoConfig?.version ?? '0.0.0';
+export const installedVersion = (): string => appInfo.version();
 
 interface UpdateState {
   /** Release mais nova que a instalada, se a última consulta achou uma. */

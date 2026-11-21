@@ -1,5 +1,6 @@
 import { memo, useState } from 'react';
-import { Alert, Linking, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, StyleSheet, TextInput, View } from 'react-native';
+import { openLink } from '@/platform/links';
 import { AppText, Bold, Button, ProgressBar } from '@/components';
 import { useSettingsStore } from '@/store';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
@@ -31,7 +32,7 @@ function SpeakerLine({ voice, installed }: { voice: VoicePack['voices'][number];
       </AppText>
       <View style={styles.actions}>
         <Button label={previewLabel(state)} variant="soft" onPress={() => void play()} disabled={state === 'loading'} style={styles.action} />
-        <Button label="Termos" variant="ghost" onPress={() => void Linking.openURL(info.termsUrl)} style={styles.action} />
+        <Button label="Termos" variant="ghost" onPress={() => openLink(info.termsUrl)} style={styles.action} />
       </View>
       {state === 'playing' ? (
         <AppText variant="caption" color="muted">
@@ -43,7 +44,7 @@ function SpeakerLine({ voice, installed }: { voice: VoicePack['voices'][number];
           {error}
         </AppText>
       ) : null}
-      {fallbackUrl ? <Button label="Ouvir na página do personagem" variant="soft" onPress={() => void Linking.openURL(fallbackUrl)} /> : null}
+      {fallbackUrl ? <Button label="Ouvir na página do personagem" variant="soft" onPress={() => openLink(fallbackUrl)} /> : null}
     </View>
   );
 }
@@ -76,9 +77,9 @@ function TermsPanel({ pack, warning, onAccept, onCancel }: { pack: VoicePack; wa
         </AppText>
       ) : null}
       {speakers.map((s) => (
-        <Button key={s.slug} label={`Termos de ${speakerLabel(s.name, s.slug)}`} variant="ghost" onPress={() => void Linking.openURL(s.termsUrl)} />
+        <Button key={s.slug} label={`Termos de ${speakerLabel(s.name, s.slug)}`} variant="ghost" onPress={() => openLink(s.termsUrl)} />
       ))}
-      <Button label="Termos gerais das vozes" variant="ghost" onPress={() => void Linking.openURL(VOICEVOX_TERMS_URL)} />
+      <Button label="Termos gerais das vozes" variant="ghost" onPress={() => openLink(VOICEVOX_TERMS_URL)} />
       <Button label={`Li e aceito os termos de ${names} e quero baixar`} onPress={onAccept} />
       <Button label="Cancelar" variant="ghost" onPress={onCancel} />
     </View>

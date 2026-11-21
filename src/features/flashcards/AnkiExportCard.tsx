@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Share } from 'react-native';
-import { File, Paths } from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
 import { AppText, Button, Card } from '@/components';
+import { files } from '@/platform/files';
 import { useProgressStore } from '@/store';
 import { ANKI_SETS, buildAnkiFile, type AnkiSet } from './anki';
 
@@ -23,19 +21,18 @@ export function AnkiExportCard() {
 
   const share = async () => {
     setMessage(null);
-    try {
-      const file = new File(Paths.cache, FILE_NAME);
-      file.create({ overwrite: true });
-      file.write(built.text);
-      if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(file.uri, { mimeType: 'text/plain', dialogTitle: 'Enviar cartões para o Anki' });
-        setMessage({ text: `${built.count} cartões prontos. No Anki: Arquivo → Importar, e escolha este arquivo.`, ok: true });
-      } else {
-        await Share.share({ message: built.text });
-      }
-    } catch {
-      // Se o arquivo não puder ser criado ou enviado, o texto ainda pode ser compartilhado como mensagem.
-      Share.share({ message: built.text }).catch(() => undefined);
+    const outcome = await files.saveTextFile({
+      name: FILE_NAME,
+      text: built.text,
+      mimeType: 'text/plain',
+      title: 'Enviar cartões para o Anki',
+      extensions: ['txt'],
+    });
+    if (outcome === 'file') {
+      setMessage({ text: `${built.count} cartões prontos. No Anki: Arquivo → Importar, e escolha este arquivo.`, ok: true });
+    } else if (outcome === 'saved') {
+      setMessage({ text: `${built.count} cartões salvos. No Anki: Arquivo → Importar, e escolha o arquivo salvo.`, ok: true });
+    } else if (outcome === 'text-after-error') {
       setMessage({ text: 'Não consegui criar o arquivo; enviei os cartões como texto.', ok: false });
     }
   };

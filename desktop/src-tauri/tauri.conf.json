@@ -72,7 +72,8 @@
     },
     "resources": {
       "resources/voicevox/": "voicevox/",
-      "resources/sentences.db": "sentences.db"
+      "resources/sentences.db": "sentences.db",
+      "resources/licenses/": "licenses/"
     },
     "createUpdaterArtifacts": true
   },

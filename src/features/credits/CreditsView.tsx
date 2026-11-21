@@ -1,7 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 import { AppText, Bold, Card, Collapsible } from '@/components';
 import { WORD_RECORDINGS } from '@/content/wordAudio';
+import { DESKTOP_OPEN_SOURCE } from '@/content/openSourceDesktop';
 import { appInfo } from '@/platform/appInfo';
+import { isWebPlatform } from '@/theme/desktop';
 import { spacing } from '@/theme';
 import { OpenSourceList } from './OpenSourceList';
 
@@ -66,15 +68,28 @@ export function CreditsView() {
       </Collapsible>
 
       <Collapsible title="Câmera, fala e privacidade" hint="O que sai do dispositivo">
-        <Credit>
-          <Bold>Câmera para ler:</Bold> reconhecimento de texto do Google ML Kit, com o modelo japonês dentro do app. O reconhecimento roda no dispositivo e funciona sem internet.
-        </Credit>
-        <Credit>
-          <Bold>Dados técnicos do ML Kit:</Bold> segundo o Google, o ML Kit coleta dados técnicos de uso (modelo do dispositivo, versão do Android, nome e versão do app, um identificador por instalação e métricas de desempenho) e os envia ao Google por HTTPS (developers.google.com/ml-kit/android-data-disclosure). O conteúdo das imagens não está entre os dados que o Google lista.
-        </Credit>
-        <Credit>
-          <Bold>Reconhecimento de fala (Ouvir → Falar):</Bold> usa o serviço de fala do Android (Google); o app não guarda o áudio.
-        </Credit>
+        {isWebPlatform ? (
+          <>
+            <Credit>
+              <Bold>Ler texto de imagens:</Bold> usa o reconhecimento de texto (OCR) do próprio Windows, com o idioma japonês instalado no sistema. A leitura roda no computador e funciona sem internet; o app não envia a imagem a ninguém.
+            </Credit>
+            <Credit>
+              <Bold>Reconhecimento de fala (Ouvir → Falar):</Bold> usa o reconhecimento de fala do Windows. Dependendo da configuração do sistema (&ldquo;Reconhecimento de voz online&rdquo;), o Windows pode processar o áudio nos servidores da Microsoft; o app não guarda o áudio.
+            </Credit>
+          </>
+        ) : (
+          <>
+            <Credit>
+              <Bold>Câmera para ler:</Bold> reconhecimento de texto do Google ML Kit, com o modelo japonês dentro do app. O reconhecimento roda no dispositivo e funciona sem internet.
+            </Credit>
+            <Credit>
+              <Bold>Dados técnicos do ML Kit:</Bold> segundo o Google, o ML Kit coleta dados técnicos de uso (modelo do dispositivo, versão do Android, nome e versão do app, um identificador por instalação e métricas de desempenho) e os envia ao Google por HTTPS (developers.google.com/ml-kit/android-data-disclosure). O conteúdo das imagens não está entre os dados que o Google lista.
+            </Credit>
+            <Credit>
+              <Bold>Reconhecimento de fala (Ouvir → Falar):</Bold> usa o serviço de fala do Android (Google); o app não guarda o áudio.
+            </Credit>
+          </>
+        )}
         <Credit>
           <Bold>IA opcional:</Bold> se você cadastrar uma chave, o texto do pedido é enviado ao provedor que escolheu (Gemini, Claude ou GPT), com a sua chave. A chave fica no armazenamento seguro do dispositivo e fora do backup.
         </Credit>
@@ -88,6 +103,19 @@ export function CreditsView() {
           <Bold>Licença do app:</Bold> o código, a arte e os sons originais do Moji Dojo são distribuídos sob a licença MIT (texto completo no arquivo LICENSE do projeto), com esclarecimentos sobre o conteúdo de terceiros e sobre o material de estudo escrito por IA.
         </Credit>
       </Collapsible>
+
+      {isWebPlatform ? (
+        <Collapsible title="Bibliotecas do app de Windows" hint={`${DESKTOP_OPEN_SOURCE.total} bibliotecas Rust, com as licenças`}>
+          <Credit>
+            O app de Windows é construído com o Tauri e o WebView2 (Microsoft). Ele usa {DESKTOP_OPEN_SOURCE.total} bibliotecas Rust de código aberto; o texto completo da licença de cada uma está em <Bold>licenses\THIRD-PARTY-RUST.txt</Bold>, na pasta onde o app foi instalado. O motor da voz de anime (VOICEVOX CORE, ONNX Runtime do VOICEVOX e o dicionário do Open JTalk) tem os avisos em <Bold>voicevox\licenses</Bold>.
+          </Credit>
+          {DESKTOP_OPEN_SOURCE.byLicense.slice(0, 12).map((group) => (
+            <Credit key={group.license}>
+              <Bold>{group.count}</Bold> · {group.license}
+            </Credit>
+          ))}
+        </Collapsible>
+      ) : null}
 
       <Collapsible title="Licenças de código aberto" hint="Pacotes, bibliotecas Android e componentes nativos">
         <OpenSourceList />

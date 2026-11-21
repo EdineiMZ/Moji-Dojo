@@ -50,3 +50,4 @@ scripts/verify-japanese/cache.json
 # Gerado por scripts/desktop/prepare.mjs
 /desktop/src-tauri/installer/
 /desktop/src-tauri/resources/sentences.db
+/desktop/src-tauri/resources/licenses/

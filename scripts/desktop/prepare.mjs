@@ -40,6 +40,10 @@ function main() {
   copyFileSync(join(root, 'assets', 'sentences.db'), join(root, 'desktop', 'src-tauri', 'resources', 'sentences.db'));
   console.log('[desktop] banco de frases copiado para resources/sentences.db');
 
+  // Licenças das bibliotecas Rust (texto completo para o instalador e lista para a tela de créditos).
+  const rust = spawnSync(process.execPath, [join(root, 'scripts', 'desktop', 'rust-licenses.mjs')], { stdio: 'inherit' });
+  if (rust.status !== 0) process.exit(rust.status ?? 1);
+
   const engine = join(root, 'desktop', 'src-tauri', 'resources', 'voicevox', 'voicevox_core.dll');
   if (!existsSync(engine)) {
     console.log('[desktop] motor do VOICEVOX ausente: baixando (npm run voicevox:windows)...');

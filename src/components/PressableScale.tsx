@@ -2,6 +2,7 @@ import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from '
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { hapticLight } from '@/lib/haptics';
 import { playSfx } from '@/lib/sfx';
+import { pointer } from '@/theme/desktop';
 import { SPRING, useMotionEnabled } from './motion';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -33,10 +34,12 @@ export function PressableScale({
 }: PressableScaleProps) {
   const motion = useMotionEnabled();
   const pressed = useSharedValue(0);
+  // Mouse (computador): fica um pouco mais clara ao passar por cima.
+  const hovered = useSharedValue(0);
 
   const animated = useAnimatedStyle(() => ({
     transform: [{ scale: 1 - (1 - scaleTo) * pressed.value }],
-    opacity: motion ? 1 : 1 - 0.2 * pressed.value,
+    opacity: (motion ? 1 : 1 - 0.2 * pressed.value) * (1 - 0.12 * hovered.value),
   }));
 
   const set = (to: 0 | 1) => {
@@ -46,7 +49,13 @@ export function PressableScale({
   return (
     <AnimatedPressable
       {...rest}
-      style={[style, animated]}
+      style={[style, !rest.disabled && pointer, animated]}
+      onHoverIn={() => {
+        hovered.value = 1;
+      }}
+      onHoverOut={() => {
+        hovered.value = 0;
+      }}
       onPress={(e) => {
         if (haptic) hapticLight();
         if (sound) playSfx('tap');

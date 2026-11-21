@@ -37,3 +37,8 @@ scripts/verify-japanese/cache.json
 
 # capturas e arquivos temporários de teste no aparelho
 .scratch/
+
+# Tauri
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/
+/desktop/dist/

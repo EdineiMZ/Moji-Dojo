@@ -7,6 +7,7 @@ import * as SystemUI from 'expo-system-ui';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { DesktopShell } from '@/components/desktop/DesktopShell';
 import { ErrorScreen } from '@/components/ErrorScreen';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { StudyTimer } from '@/features/profile/useStudyTimer';
@@ -104,7 +105,9 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <ThemeProvider>
           <StudyTimer>
-            <ThemedStack />
+            <DesktopShell>
+              <ThemedStack />
+            </DesktopShell>
             <ToastHost />
             <ChestHost />
             <LoadingGate />

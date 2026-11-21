@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { spacing, useTheme } from '@/theme';
+import { CONTENT_MAX_WIDTH, isWebPlatform } from '@/theme/desktop';
 import { ScrollIntoViewContext, type ScrollTarget } from './ScrollContext';
 
 interface ScreenProps {
@@ -56,12 +57,12 @@ export function Screen({ children, scroll = true, scrollEnabled = true, contentS
           keyboardShouldPersistTaps="handled"
         >
           {/* O conteúdo fica numa View própria: é em relação a ela que medimos onde está o campo focado. */}
-          <View ref={contentRef} collapsable={false} style={[styles.content, padding, contentStyle]}>
+          <View ref={contentRef} collapsable={false} style={[styles.content, isWebPlatform && styles.centered, padding, contentStyle]}>
             <ScrollIntoViewContext.Provider value={scrollIntoView}>{children}</ScrollIntoViewContext.Provider>
           </View>
         </ScrollView>
       ) : (
-        <View style={[styles.fill, styles.content, padding, contentStyle]}>{children}</View>
+        <View style={[styles.fill, styles.content, isWebPlatform && styles.centered, padding, contentStyle]}>{children}</View>
       )}
     </LinearGradient>
   );
@@ -70,4 +71,6 @@ export function Screen({ children, scroll = true, scrollEnabled = true, contentS
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { gap: spacing.lg },
+  // No computador o conteúdo ocupa uma coluna de leitura no centro, em vez de esticar pela janela inteira.
+  centered: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
 });

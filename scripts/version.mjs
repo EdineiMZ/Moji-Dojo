@@ -1,7 +1,7 @@
 // Versão do app. Uso (ou pelos scripts npm "version:*"):
 //   node scripts/version.mjs show              mostra a versão atual e o versionCode
 //   node scripts/version.mjs bump <tipo>       aumenta a versão: patch | minor | major
-//   node scripts/version.mjs sync              copia a versão do app.json para o versionCode, package.json e package-lock.json
+//   node scripts/version.mjs sync              copia a versão do app.json para o versionCode, package.json, package-lock.json e o app de Windows (tauri.conf.json e Cargo.toml)
 //   node scripts/version.mjs apk-name          nome do APK (usado pelo gerar-apk.bat), ex.: MojiDojo-1.1.0.apk
 // "bump" atualiza app.json (versão e android.versionCode), package.json e package-lock.json e abre uma
 // entrada nova no CHANGELOG.md, que precisa ser escrita (o teste falha enquanto ela estiver provisória).
@@ -31,6 +31,14 @@ function writeVersion(version) {
   const pkg = readJson('package.json');
   pkg.version = version;
   writeJson('package.json', pkg);
+
+  // O app de Windows usa a mesma versão: tauri.conf.json e Cargo.toml (e o Cargo.lock, que o cargo regrava no build).
+  const tauri = readJson('desktop/src-tauri/tauri.conf.json');
+  tauri.version = version;
+  writeJson('desktop/src-tauri/tauri.conf.json', tauri);
+  const cargoPath = file('desktop/src-tauri/Cargo.toml');
+  const cargo = fs.readFileSync(cargoPath, 'utf8').replace(/^version = "[^"]+"/m, `version = "${version}"`);
+  fs.writeFileSync(cargoPath, cargo, 'utf8');
 
   const lock = readJson('package-lock.json');
   lock.version = version;

@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { feedbackTap } from '@/lib/feedback';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
+import { pointer } from '@/theme/desktop';
 import { SPRING, useMotionEnabled } from './motion';
 import { AppText } from './AppText';
 import { Icon, splitIconLabel } from './Icon';
@@ -29,6 +31,8 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
   const { colors } = useTheme();
   const motion = useMotionEnabled();
   const pressed = useSharedValue(0);
+  // Mouse (computador): realce ao passar por cima. No celular o estado nunca muda.
+  const [hover, setHover] = useState(false);
   // Emoji no começo do rótulo ("🔊 Ouvir") vira um ícone de traço da cor do botão.
   const { icon, text } = splitIconLabel(label);
 
@@ -43,10 +47,10 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
   const layout: ViewStyle = { flex, flexGrow, flexShrink, flexBasis, alignSelf, width, minWidth, maxWidth };
 
   const palette = {
-    primary: { bg: colors.primary, fg: colors.onPrimary, border: 'transparent' },
-    soft: { bg: colors.lilacSoft, fg: colors.ink, border: 'transparent' },
+    primary: { bg: colors.primary, hover: colors.primaryText, fg: colors.onPrimary, border: 'transparent' },
+    soft: { bg: colors.lilacSoft, hover: colors.primarySoft, fg: colors.ink, border: 'transparent' },
     // O texto do ghost usa a cor principal do texto (não a apagada): "Deixar recomeçar" e "Agora não" ficavam fracos sobre os cartões coloridos.
-    ghost: { bg: 'transparent', fg: colors.ink, border: colors.muted },
+    ghost: { bg: 'transparent', hover: colors.lilacSoft, fg: colors.ink, border: colors.muted },
   }[variant];
 
   const setPressed = (to: 0 | 1) => {
@@ -65,12 +69,14 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
       }}
       onPressIn={() => setPressed(1)}
       onPressOut={() => setPressed(0)}
-      style={layout}
+      onHoverIn={() => setHover(true)}
+      onHoverOut={() => setHover(false)}
+      style={[layout, !disabled && pointer]}
     >
       <Animated.View
         style={[
           styles.button,
-          { backgroundColor: palette.bg, borderColor: palette.border, opacity: disabled ? 0.45 : 1 },
+          { backgroundColor: hover && !disabled ? palette.hover : palette.bg, borderColor: palette.border, opacity: disabled ? 0.45 : 1 },
           animated,
           visual,
         ]}

@@ -56,6 +56,11 @@ describe('versão do projeto (falha se algo ficar fora de sincronia)', () => {
     expect(lock.packages[''].version).toBe(version);
   });
 
+  it('o app de Windows (tauri.conf.json e Cargo.toml) usa a mesma versão (rode "npm run version:sync")', () => {
+    expect(json('desktop/src-tauri/tauri.conf.json').version).toBe(version);
+    expect(/^version = "([^"]+)"/m.exec(read('desktop/src-tauri/Cargo.toml'))?.[1]).toBe(version);
+  });
+
   it('o android.versionCode bate com a versão (rode "npm run version:sync")', () => {
     expect(json('app.json').expo.android.versionCode).toBe(v.versionCode(version));
   });

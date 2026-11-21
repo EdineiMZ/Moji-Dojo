@@ -3,6 +3,7 @@ import { Text, type ColorValue } from 'react-native';
 import { hapticLight } from '@/lib/haptics';
 import { useSettingsStore } from '@/store';
 import { fonts, useTheme } from '@/theme';
+import { useDesktopLayout } from '@/theme/desktop';
 
 /** Ícone da aba: um caractere japonês, combinando com o tema do app. */
 function TabGlyph({ char, color }: { char: string; color: ColorValue }) {
@@ -24,6 +25,8 @@ const TABS = [
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  // No computador, a barra lateral faz o papel das abas de baixo.
+  const { sidebar } = useDesktopLayout();
   // Na primeira vez (e depois desta atualização), a introdução vem antes de tudo.
   const onboarded = useSettingsStore((s) => s.profile.onboarded);
   if (!onboarded) return <Redirect href="/welcome" />;
@@ -37,7 +40,7 @@ export default function TabsLayout() {
         freezeOnBlur: true,
         tabBarActiveTintColor: colors.primaryText,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.line },
+        tabBarStyle: sidebar ? { display: 'none' } : { backgroundColor: colors.surface, borderTopColor: colors.line },
         // O rótulo da aba tem tamanho fixo (como na barra do próprio Android): com a fonte do sistema a 1,5×, "Teclado" encostava na borda.
         tabBarAllowFontScaling: false,
         tabBarLabelStyle: { fontFamily: fonts.bold, fontSize: 12 },

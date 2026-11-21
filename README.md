@@ -77,6 +77,37 @@ A versão mais recente fica na aba **[Releases](https://github.com/EdineiMZ/Moji
 - **Notificações:** só para os lembretes de estudo, que você controla.
 - **Internet:** só para o que você pedir: baixar vozes de anime, ouvir a amostra de um personagem e, se você cadastrar uma chave (ou o endereço https de um servidor seu, compatível com a OpenAI), usar a IA. A chave fica no armazenamento seguro do aparelho e não entra no backup.
 
+## Moji Dojo para Windows
+
+O mesmo app, agora também no computador, com barra lateral, atalhos de teclado e instalador próprio. O progresso é o mesmo: dá para levar do celular para o PC e de volta.
+
+| | |
+| --- | --- |
+| **Sistema** | Windows 10 (atualizado) ou Windows 11, 64 bits |
+| **Espaço** | Cerca de 145 MB instalado. Cada voz de anime baixada (opcional) ocupa de 55 a 65 MB |
+| **Administrador** | Não precisa: o instalador é por usuário |
+
+**Instalando**
+
+1. Na página de [Releases](https://github.com/EdineiMZ/Moji-Dojo/releases/latest), baixe `Moji Dojo_<versão>_x64-setup.exe`.
+2. Abra o arquivo. Se o Windows mostrar **"O Windows protegeu o seu computador"** (SmartScreen), clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o instalador **não tem assinatura de código** (um certificado pago); o conteúdo é o código deste repositório, e você pode conferir o SHA-256 nas notas da versão.
+3. Siga o instalador (em português). Ele cria o atalho no Menu Iniciar e, se você marcar, na área de trabalho.
+4. Para desinstalar, use **Configurações → Aplicativos**. O desinstalador pergunta se deve apagar os seus dados; deixe desmarcado para manter o progresso.
+
+O app **atualiza sozinho**: ao abrir (uma vez por dia) ele procura uma versão nova, **pergunta antes de baixar e instalar**, e nunca trava sem internet.
+
+**Voz japonesa do Windows.** O app usa as vozes instaladas no Windows. Se aparecer "Falta a voz japonesa": abra as Configurações (tecla Windows + I) → **Hora e idioma → Idioma e região → Adicionar um idioma** → Japonês (日本語), com a opção de conversão de texto em fala marcada; depois **Hora e idioma → Fala → Gerenciar vozes → Adicionar vozes** e escolha uma voz em japonês (Nanami, Haruka ou Keita). Reinicie o Moji Dojo e clique em "Verificar de novo". As **vozes de anime (VOICEVOX)** não dependem disso: elas rodam dentro do app depois de baixadas.
+
+**Levar o progresso do celular para o PC.** No celular: Ajustes → Seus dados → Exportar backup (gera o código `MDJ1:`). No PC: Ajustes → Seus dados → Importar backup e cole o código, ou salve o código num arquivo `.mojidojo` e use **Abrir arquivo de backup**. O caminho de volta é igual: no PC, **Salvar como arquivo (.mojidojo)** e importe o código no celular.
+
+**Teclado japonês no PC.** A aba Teclado → **Teclado do PC** ensina a ligar o IME japonês da Microsoft (Windows + Espaço, Alt + `), digitar em letras (ka → か), converter com Espaço e usar F6 a F10. Só entra ali o que a documentação da Microsoft confirma; o que não foi confirmado aparece na tela.
+
+**Lembretes.** O Windows só mostra o lembrete com o app rodando. Em Ajustes → Lembretes há duas opções, ambas desligadas por padrão: **abrir junto com o Windows** (já escondido na bandeja) e **ficar na bandeja ao fechar a janela**.
+
+**Privacidade no Windows.** Igual ao celular: os dados ficam só no computador (em `%APPDATA%\com.edi.mojidojo`), sem conta nem análise. A chave da IA, se você cadastrar, fica no **Gerenciador de Credenciais do Windows**. O microfone só é usado para gravar a sua voz; o Windows pede a permissão uma vez.
+
+Arquitetura, desenvolvimento e como publicar: [`docs/desktop.md`](docs/desktop.md).
+
 ## Funcionalidades
 
 **Escrever e memorizar**
@@ -183,7 +214,7 @@ No Expo Go, escaneie o QR code mostrado no terminal. Se o QR não funcionar, use
 
 Antes de commitar, vale rodar `npm run typecheck`, `npm run lint`, `npm test` e `npx expo-doctor`.
 
-> **Sobre o `.npmrc`:** ele define `legacy-peer-deps=true`. O Expo fixa o React em 19.2.x, mas o npm tenta puxar um `react-dom` 19.3 como peer dependency. O app é só Android e não usa `react-dom`, então o conflito é ignorado. O `package-lock.json` foi gerado assim; sem essa configuração o `npm ci` recusa o lockfile.
+> **Sobre o `.npmrc`:** ele define `legacy-peer-deps=true`. O Expo fixa o React em 19.2.x, mas o npm tenta puxar um `react-dom` 19.3 como peer dependency. O celular não usa `react-dom` (só o app de Windows, que usa a versão 19.2.3 fixada), então o conflito é ignorado. O `package-lock.json` foi gerado assim; sem essa configuração o `npm ci` recusa o lockfile.
 
 ### Gerar o APK e a versão
 
@@ -198,6 +229,16 @@ npm run version:sync             # depois de editar a versão no app.json à mã
 ```
 
 O `bump` abre a entrada do changelog com um texto provisório, que precisa ser escrito. Um teste falha se a versão, o `versionCode` e o changelog divergirem, e a regra de aumentar a versão a cada fase concluída está no `AGENTS.md`.
+
+### App de Windows
+
+```bash
+npm run desktop:prepare   # licenças, banco de frases e motor do VOICEVOX
+npm run desktop:dev       # abre o app de Windows em desenvolvimento
+npm run desktop:build     # gera o instalador em desktop/src-tauri/target/release/bundle/nsis
+```
+
+Requer o Rust e os Build Tools do Visual Studio (C++). Detalhes em [`docs/desktop.md`](docs/desktop.md).
 
 ### Módulos nativos (VOICEVOX e câmera)
 

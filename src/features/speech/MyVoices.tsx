@@ -9,6 +9,7 @@ import { filterInstalled } from './voiceFilter';
 import { INTONATION_OPTIONS, PITCH_OPTIONS, toggleFavorite } from './voiceTuning';
 import { usePreview, previewLabel } from './usePreview';
 import { useVoicevoxStore, warmUpVoicevox } from './voicevox';
+import { SYSTEM_VOICE_NAME } from './voices';
 import { formatSize, installedBytes, installedSpeakers, type InstalledSpeaker } from './voicevoxPacks';
 import { VOICE_DESC_PT, speakerLabel, styleLabel } from './voicevoxText';
 
@@ -182,7 +183,7 @@ export function MyVoices() {
           ? `O app fala com ${speakerLabel(current.info.name, current.info.slug)}. Toque em “Ouvir” para testar, ou em “Usar” noutro personagem para trocar.`
           : using
             ? 'O app fala com a voz de anime, mas o personagem escolhido não está baixado: escolha um abaixo.'
-            : 'Hoje o app fala com a voz do Android. Escolha um personagem abaixo e toque em “Usar”.'}
+            : `Hoje o app fala com a ${SYSTEM_VOICE_NAME.replace('Voz do ', 'voz do ')}. Escolha um personagem abaixo e toque em “Usar”.`}
       </AppText>
       {voices.length > 3 ? (
         <>
@@ -221,11 +222,11 @@ export function MyVoices() {
           playing={playingSlug === voice.info.slug}
         />
       ))}
-      {using ? <Button label="Voltar para a voz do Android" variant="ghost" onPress={() => setEngine('system')} /> : null}
+      {using ? <Button label={`Voltar para a ${SYSTEM_VOICE_NAME.replace('Voz do ', 'voz do ')}`} variant="ghost" onPress={() => setEngine('system')} /> : null}
       <TuningSection voices={voices} />
       <CompareSection voices={voices} onPlaying={setPlayingSlug} />
       <AppText variant="caption" color="muted">
-        Vozes baixadas: {installed.length} {installed.length === 1 ? 'arquivo' : 'arquivos'}, {formatSize(installedBytes(installed))} no aparelho.
+        Vozes baixadas: {installed.length} {installed.length === 1 ? 'arquivo' : 'arquivos'}, {formatSize(installedBytes(installed))} no dispositivo.
       </AppText>
       <Button label="Limpar áudios guardados" variant="ghost" onPress={() => void clearCache()} />
       <Button
@@ -233,7 +234,7 @@ export function MyVoices() {
         variant="ghost"
         disabled={busy}
         onPress={() =>
-          showAlert('Apagar todas as vozes?', `As ${installed.length} ${installed.length === 1 ? 'voz sai' : 'vozes saem'} do aparelho e liberam ${formatSize(installedBytes(installed))}. Dá para baixar de novo quando quiser.`, [
+          showAlert('Apagar todas as vozes?', `As ${installed.length} ${installed.length === 1 ? 'voz sai' : 'vozes saem'} do dispositivo e liberam ${formatSize(installedBytes(installed))}. Dá para baixar de novo quando quiser.`, [
             { text: 'Manter', style: 'cancel' },
             { text: 'Apagar tudo', style: 'destructive', onPress: () => void removeAll() },
           ])

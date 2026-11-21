@@ -15,7 +15,7 @@ export function ResetCard() {
       <AppText variant="title">Zerar progresso</AppText>
       {confirming ? (
         <>
-          <AppText>Apagar todo o progresso salvo neste aparelho? Isso não pode ser desfeito.</AppText>
+          <AppText>Apagar todo o progresso salvo neste dispositivo? Isso não pode ser desfeito.</AppText>
           <View style={styles.actions}>
             <Button
               label="Apagar tudo"
@@ -33,7 +33,7 @@ export function ResetCard() {
           <AppText color="muted">
             {justReset
               ? 'Progresso zerado. Você pode começar de novo ou importar um backup.'
-              : 'Apaga lições, revisões, estatísticas e dias seguidos deste aparelho.'}
+              : 'Apaga lições, revisões, estatísticas e dias seguidos deste dispositivo.'}
           </AppText>
           <Button
             label="Zerar progresso"

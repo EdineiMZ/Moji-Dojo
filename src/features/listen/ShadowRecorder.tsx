@@ -25,7 +25,7 @@ interface ShadowRecorderProps {
 
 /**
  * Grava a voz da pessoa e deixa ouvir ao lado do modelo (a voz do sistema), com a onda do que foi gravado. A onda
- * mostra ritmo e pausas, não pronúncia: o app não avalia o som. A gravação fica só no aparelho e some ao trocar de
+ * mostra ritmo e pausas, não pronúncia: o app não avalia o som. A gravação fica só no dispositivo e some ao trocar de
  * frase ou gravar de novo.
  */
 export function ShadowRecorder({ say }: ShadowRecorderProps) {
@@ -66,7 +66,7 @@ export function ShadowRecorder({ say }: ShadowRecorderProps) {
     try {
       const { granted } = await AudioModule.requestRecordingPermissionsAsync();
       if (!granted) {
-        setError('Sem permissão do microfone. Libere nas configurações do aparelho para gravar.');
+        setError('Sem permissão do microfone. Libere nas configurações do dispositivo para gravar.');
         return;
       }
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });

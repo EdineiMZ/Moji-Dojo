@@ -34,7 +34,7 @@ export interface ScanResult {
   lines: string[];
 }
 
-/** Lê o texto japonês de uma foto, no próprio aparelho. Lança um erro com mensagem pronta se não der. */
+/** Lê o texto japonês de uma foto, no próprio dispositivo. Lança um erro com mensagem pronta se não der. */
 export async function recognizeText(uri: string): Promise<ScanResult> {
   if (!native) throw new Error('Este app foi gerado sem o leitor de texto da câmera.');
   const result = await native.recognize(uri);

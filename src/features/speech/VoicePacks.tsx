@@ -118,7 +118,7 @@ const PackRow = memo(function PackRow({ pack }: { pack: VoicePack }) {
   const count = pack.voices.length;
 
   const confirmRemove = () =>
-    showAlert('Apagar esta voz?', `${names} sai do aparelho (${formatSize(pack.bytes)}). Dá para baixar de novo quando quiser.`, [
+    showAlert('Apagar esta voz?', `${names} sai do dispositivo (${formatSize(pack.bytes)}). Dá para baixar de novo quando quiser.`, [
       { text: 'Manter', style: 'cancel' },
       { text: 'Apagar', style: 'destructive', onPress: () => void removePack(pack.file) },
     ]);
@@ -206,7 +206,7 @@ export function VoicePacks() {
       </AppText>
       <AppText variant="caption" color="muted">
         Cada arquivo tem de 55 a 65 MB: baixe no Wi-Fi. Depois de baixada, a voz aparece em &ldquo;Minhas vozes&rdquo;, acima, e funciona sem internet. Ao baixar, você aceita os termos dos personagens do arquivo.
-        &ldquo;Ouvir amostra&rdquo; toca a voz do aparelho (se já baixada) ou a amostra do site oficial (precisa de internet). Os nomes estão em letras latinas e as
+        &ldquo;Ouvir amostra&rdquo; toca a voz do dispositivo (se já baixada) ou a amostra do site oficial (precisa de internet). Os nomes estão em letras latinas e as
         descrições foram traduzidas do site do VOICEVOX.
       </AppText>
       <TextInput

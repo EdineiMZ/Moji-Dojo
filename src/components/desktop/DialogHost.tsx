@@ -5,7 +5,7 @@ import { radii, spacing, useTheme } from '@/theme';
 import { AppText } from '../AppText';
 import { Button } from '../Button';
 
-/** Mostra os diálogos pedidos por `showAlert` no computador. Esc fecha (como "cancelar"). Não aparece no celular (a fila fica sempre vazia). */
+/** Mostra os diálogos pedidos por `showAlert` no computador. Esc fecha (como "cancelar"). Não aparece no dispositivo (a fila fica sempre vazia). */
 export function DialogHost() {
   const { colors } = useTheme();
   const dialog = useDialogStore((s) => s.queue[0]);

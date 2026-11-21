@@ -18,7 +18,7 @@ import { decodeUtf8, encodeUtf8 } from './backup';
 
 /**
  * Backup só das configurações (tema, voz, leitura, lembretes, metas, IA...), sem o progresso. É um código à parte ("MDJC1:"),
- * para levar as preferências a outro aparelho sem mexer no que foi estudado. Ficam de fora: a chave da IA (nunca sai do
+ * para levar as preferências a outro dispositivo sem mexer no que foi estudado. Ficam de fora: a chave da IA (nunca sai do
  * armazenamento seguro), o uso do dia, a voz do Android escolhida (varia de aparelho para aparelho) e o seu nome.
  */
 export const SETTINGS_BACKUP_PREFIX = 'MDJC1:';
@@ -56,7 +56,7 @@ function readReminders(v: unknown): ReminderSettings | undefined {
     risk: v.risk !== false,
     quietFrom: int(0, 23)(v.quietFrom) ?? DEFAULT_REMINDERS.quietFrom,
     quietTo: int(0, 23)(v.quietTo) ?? DEFAULT_REMINDERS.quietTo,
-    // A pergunta de permissão já foi respondida neste aparelho? Cada aparelho decide a sua.
+    // A pergunta de permissão já foi respondida neste dispositivo? Cada aparelho decide a sua.
     asked: false,
   };
 }

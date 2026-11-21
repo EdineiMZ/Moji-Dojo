@@ -18,7 +18,7 @@
     { "identifier": "fs:allow-read-dir", "allow": [{ "path": "$APPDATA/**" }] },
     {
       "identifier": "opener:allow-open-url",
-      "allow": [{ "url": "https://*" }]
+      "allow": [{ "url": "https://*" }, { "url": "ms-settings:*" }]
     }
   ]
 }

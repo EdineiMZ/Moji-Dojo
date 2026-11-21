@@ -21,7 +21,7 @@ export function ThemeSettingsCard() {
       <AppText variant="title">Tema</AppText>
       <SegmentedControl<ThemeMode> options={THEME_OPTIONS} value={themeMode} onChange={setThemeMode} />
       <AppText variant="caption" color="muted">
-        Automático segue o modo claro ou escuro do seu celular.
+        Automático segue o modo claro ou escuro do seu dispositivo.
       </AppText>
       <AppText variant="title">Cores</AppText>
       <SegmentedControl<ColorTheme> options={COLOR_THEMES.map((t) => ({ value: t.id, label: `${t.emoji} ${t.label}` }))} value={colorTheme} onChange={setColorTheme} />

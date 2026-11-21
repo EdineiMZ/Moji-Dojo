@@ -38,13 +38,13 @@ export interface CoachStats {
   /** Retenção em cartões antigos (%), ou null sem respostas suficientes. */
   retention: number | null;
   skills: readonly { label: string; pct: number | null; total: number }[];
-  /** Quantos itens teimosos há em cada área (só a contagem: nenhum conteúdo sai do aparelho). */
+  /** Quantos itens teimosos há em cada área (só a contagem: nenhum conteúdo sai do dispositivo). */
   leeches: Readonly<Record<LeechArea, number>>;
 }
 
 const pick = ({ studiedDays, elapsedDays, answers, accuracy, learned }: PeriodSummary): CoachWeek => ({ studiedDays, elapsedDays, answers, accuracy, learned });
 
-/** As estatísticas agregadas da semana, calculadas no aparelho. É só isto que a IA recebe. */
+/** As estatísticas agregadas da semana, calculadas no dispositivo. É só isto que a IA recebe. */
 export function buildCoachStats(input: CoachInput, now: Date): CoachStats {
   const leeches: Record<LeechArea, number> = { kana: 0, kanji: 0, vocab: 0, conj: 0, particle: 0 };
   for (const l of findLeeches({ srs: input.srs, vocab: input.vocab, conj: input.conj, particles: input.particles })) leeches[l.area]++;

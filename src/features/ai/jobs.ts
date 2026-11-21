@@ -42,7 +42,7 @@ function knownWords(pick: 'reading-typeable' | 'written'): string[] {
   });
 }
 
-/** Faz o pedido à IA e guarda o resultado no aparelho. Lança `AiError` se a IA falhar. */
+/** Faz o pedido à IA e guarda o resultado no dispositivo. Lança `AiError` se a IA falhar. */
 export async function runJob(spec: JobSpec, now: number = Date.now()): Promise<JobResult> {
   const ai = useAiStore.getState();
   const topic = spec.kind === 'exam' ? undefined : topicOf(spec.topic);
@@ -121,7 +121,7 @@ export async function drainQueue(
 
 let draining = false;
 
-/** Faz a fila guardada no aparelho (uma de cada vez: chamadas em paralelo não repetem pedidos). */
+/** Faz a fila guardada no dispositivo (uma de cada vez: chamadas em paralelo não repetem pedidos). */
 export async function processQueue(): Promise<DrainSummary> {
   const state = useAiStore.getState();
   if (draining || state.queue.length === 0) return { done: 0, failed: 0, left: state.queue.length };

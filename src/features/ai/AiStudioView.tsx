@@ -121,7 +121,7 @@ function ExplainTextCard({ initial, onUsed }: { initial: string; onUsed: () => v
   return (
     <Card enterIndex={0}>
       <AppText variant="title">Explicar um texto</AppText>
-      <AppText color="muted">Cole uma fala de anime, uma mensagem ou uma frase que você não entendeu. Use o teclado do celular com japonês ativado, ou cole de outro app.</AppText>
+      <AppText color="muted">Cole uma fala de anime, uma mensagem ou uma frase que você não entendeu. Use o teclado do dispositivo com japonês ativado, ou cole de outro app.</AppText>
       <TextInput
         value={source}
         onChangeText={(t) => {

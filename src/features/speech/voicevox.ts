@@ -142,7 +142,7 @@ export const useVoicevoxStore = create<VoicevoxState>((set, get) => {
       });
       try {
         if (availableDiskSpace() < requiredFreeBytes(pack) - have) {
-          throw new Error('Falta espaço livre no aparelho para baixar esta voz.');
+          throw new Error('Falta espaço livre no dispositivo para baixar esta voz.');
         }
         try {
           await native.downloadModel(file, packUrl(file), pack.bytes, pack.sha256);

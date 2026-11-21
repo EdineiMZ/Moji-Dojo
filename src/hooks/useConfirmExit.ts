@@ -10,7 +10,7 @@ interface ExitEvent<Action> {
 interface ExitGuardOptions<Action> {
   title: string;
   message: string;
-  /** Mostra o diálogo (em produção, showAlert: o Alert no celular e o modal do app no computador). */
+  /** Mostra o diálogo (em produção, showAlert: o Alert no dispositivo e o modal do app no computador). */
   alert: (title: string, message: string, buttons: DialogButton[]) => void;
   /** Deixa a navegação que foi interrompida seguir em frente. */
   dispatch: (action: Action) => void;

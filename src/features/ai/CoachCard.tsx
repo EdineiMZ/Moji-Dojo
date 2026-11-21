@@ -13,7 +13,7 @@ const dayLabel = (key: string): string => {
   return `${d}/${m}/${y}`;
 };
 
-/** Coach da semana: mostra os seus números (calculados no aparelho) e, se você pedir, a IA monta o plano da próxima semana. */
+/** Coach da semana: mostra os seus números (calculados no dispositivo) e, se você pedir, a IA monta o plano da próxima semana. */
 export function CoachCard() {
   const { colors } = useTheme();
   const now = useNow();
@@ -55,7 +55,7 @@ export function CoachCard() {
     <Card enterIndex={0}>
       <AppText variant="title">Coach da semana</AppText>
       <AppText color="muted">
-        O app resume os seus números e a IA sugere o foco da semana. Só estatísticas agregadas saem do aparelho (contagens e porcentagens): nenhuma frase sua, palavra ou nota é enviada.
+        O app resume os seus números e a IA sugere o foco da semana. Só estatísticas agregadas saem do dispositivo (contagens e porcentagens): nenhuma frase sua, palavra ou nota é enviada.
       </AppText>
 
       <View style={[styles.box, { backgroundColor: colors.lilacSoft }]}>

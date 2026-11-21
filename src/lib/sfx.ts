@@ -54,7 +54,7 @@ export function preloadSfx(): void {
     ensureAudioMode();
     for (const name of Object.keys(SOURCES) as SfxName[]) playerFor(name);
   } catch {
-    // sem áudio neste aparelho: o app segue funcionando em silêncio
+    // sem áudio neste dispositivo: o app segue funcionando em silêncio
   }
 }
 
@@ -70,6 +70,6 @@ export function playSfx(name: SfxName): void {
       () => player.play(),
     );
   } catch {
-    // sem áudio neste aparelho: o app segue funcionando em silêncio
+    // sem áudio neste dispositivo: o app segue funcionando em silêncio
   }
 }

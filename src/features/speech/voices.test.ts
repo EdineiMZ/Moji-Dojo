@@ -86,7 +86,7 @@ describe('escolha da voz', () => {
 
   it('o nome na lista diz a qualidade e se é online', () => {
     expect(voiceLabel(best, 0)).toBe('Voz 1 (melhor qualidade, online)');
-    expect(voiceLabel(plain, 1)).toBe('Voz 2 (no aparelho)');
+    expect(voiceLabel(plain, 1)).toBe('Voz 2 (no dispositivo)');
     expect(voiceLabel(voice('ja-JP', 'x'), 2)).toBe('Voz 3');
   });
 });

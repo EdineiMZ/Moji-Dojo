@@ -8,13 +8,13 @@ import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
 
 const INPUTS = [
   { value: 'pad' as const, label: 'Teclado do app' },
-  { value: 'system' as const, label: 'Teclado do celular' },
+  { value: 'system' as const, label: 'Teclado do dispositivo' },
 ];
 
 interface JapaneseInputProps {
   value: string;
   onChange: (value: string) => void;
-  /** Enter no teclado do celular. */
+  /** Enter no teclado do dispositivo. */
   onSubmit?: () => void;
   /** Bloqueia a digitação (depois de conferir). */
   disabled?: boolean;
@@ -22,7 +22,7 @@ interface JapaneseInputProps {
 
 /**
  * Campo para digitar em japonês. Dá para escolher o teclado de flick do app (que funciona sem configurar nada) ou o
- * do celular (com o japonês ativado, aceita sugestões e kanji). A escolha fica salva nos Ajustes.
+ * do dispositivo (com o japonês ativado, aceita sugestões e kanji). A escolha fica salva nos Ajustes.
  */
 export function JapaneseInput({ value, onChange, onSubmit, disabled = false }: JapaneseInputProps) {
   const { colors } = useTheme();

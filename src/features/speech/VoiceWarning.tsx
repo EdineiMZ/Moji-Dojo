@@ -7,7 +7,7 @@ import { ensureVoiceChecked, useVoiceStore } from './voiceStore';
 import { VOICE_INSTALL_STEPS } from './voices';
 
 /**
- * Aviso amigável quando o aparelho não tem voz japonesa, com o passo a passo para instalar.
+ * Aviso amigável quando o dispositivo não tem voz japonesa, com o passo a passo para instalar.
  * Não mostra nada enquanto verifica, quando a voz existe ou depois de dispensado.
  */
 export function VoiceWarning() {
@@ -24,7 +24,7 @@ export function VoiceWarning() {
     <Card tone="lilac">
       <AppText variant="title">Falta a voz japonesa</AppText>
       <AppText>
-        Não encontrei uma voz em japonês neste celular, então o som pode sair mudo ou com sotaque errado. É rápido de
+        Não encontrei uma voz em japonês neste dispositivo, então o som pode sair mudo ou com sotaque errado. É rápido de
         resolver:
       </AppText>
       <View style={styles.steps}>
@@ -36,7 +36,7 @@ export function VoiceWarning() {
         ))}
       </View>
       <AppText variant="caption" color="muted">
-        Os nomes dos menus mudam um pouco entre aparelhos. Depois de instalar, toque em “Verificar de novo”.
+        Os nomes dos menus mudam um pouco entre dispositivos. Depois de instalar, toque em “Verificar de novo”.
       </AppText>
       <View style={styles.actions}>
         <Button label="Abrir ajustes de voz" onPress={() => void openVoiceSettings()} />

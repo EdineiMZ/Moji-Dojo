@@ -6,7 +6,7 @@ import { LEGACY_STORAGE_KEYS, withLegacyKeys } from './legacyKeys';
 import { createProgressStore } from './progressStore';
 import { createSettingsStore } from './settingsStore';
 
-/** Armazenamento da plataforma (SQLite no celular, ver `@/platform/storage`), lendo também as chaves de antes da troca de nome do app. */
+/** Armazenamento da plataforma (SQLite no dispositivo, ver `@/platform/storage`), lendo também as chaves de antes da troca de nome do app. */
 const storage = withLegacyKeys(kvStorage, LEGACY_STORAGE_KEYS);
 
 /** Store de progresso do app (srs, lições, estatísticas e dias de estudo). */

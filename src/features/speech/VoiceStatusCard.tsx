@@ -9,7 +9,7 @@ import { VOICE_INSTALL_STEPS, voiceLabel } from './voices';
 
 const TEST_PHRASE = 'こんにちは。にほんごの れんしゅうを しましょう。';
 
-/** Ajustes: situação da voz japonesa do aparelho, teste de som e ajuda para instalar. */
+/** Ajustes: situação da voz japonesa do dispositivo, teste de som e ajuda para instalar. */
 export function VoiceStatusCard() {
   const status = useVoiceStore((s) => s.status);
   const check = useVoiceStore((s) => s.check);
@@ -23,18 +23,18 @@ export function VoiceStatusCard() {
     <Card enterIndex={0}>
       <AppText variant="title">Voz japonesa</AppText>
 
-      {status === 'checking' ? <AppText color="muted">Verificando a voz do aparelho…</AppText> : null}
+      {status === 'checking' ? <AppText color="muted">Verificando a voz do dispositivo…</AppText> : null}
 
       {status === 'available' ? (
         <AppText>
-          <Bold>A voz japonesa do celular está pronta.</Bold> Toque em “Testar voz” para ouvir.
+          <Bold>A voz japonesa do dispositivo está pronta.</Bold> Toque em “Testar voz” para ouvir.
         </AppText>
       ) : null}
 
       {status === 'missing' ? (
         <>
           <AppText>
-            <Bold>Não encontrei uma voz japonesa neste celular.</Bold> O som pode sair mudo ou com sotaque errado. Para
+            <Bold>Não encontrei uma voz japonesa neste dispositivo.</Bold> O som pode sair mudo ou com sotaque errado. Para
             instalar:
           </AppText>
           <View style={styles.steps}>
@@ -47,7 +47,7 @@ export function VoiceStatusCard() {
           </View>
           <LearnMore label="Não achei o menu">
             <AppText variant="caption" color="muted">
-              Os nomes dos menus mudam um pouco entre aparelhos. Depois de instalar, toque em “Verificar de novo”.
+              Os nomes dos menus mudam um pouco entre dispositivos. Depois de instalar, toque em “Verificar de novo”.
             </AppText>
           </LearnMore>
         </>
@@ -71,7 +71,7 @@ export function VoiceStatusCard() {
           />
           <LearnMore>
             <AppText variant="caption" color="muted">
-              A automática usa a de melhor qualidade que o aparelho tiver. Vozes online costumam soar mais naturais, mas precisam de internet.
+              A automática usa a de melhor qualidade que o dispositivo tiver. Vozes online costumam soar mais naturais, mas precisam de internet.
             </AppText>
           </LearnMore>
         </>

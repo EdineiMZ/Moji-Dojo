@@ -1,3 +1,5 @@
+import { isWebPlatform } from '@/theme/desktop';
+
 /** Parte de uma voz do expo-speech que nos interessa. */
 export interface VoiceInfo {
   identifier: string;
@@ -12,14 +14,14 @@ export const isJapaneseLanguage = (language: string): boolean => /^ja([-_]|$)/i.
 
 const isEnhanced = (voice: VoiceInfo): boolean => voice.quality === 'Enhanced';
 
-/** Todas as vozes japonesas do aparelho, as de melhor qualidade primeiro (a ordem do aparelho se mantém entre iguais). */
+/** Todas as vozes japonesas do dispositivo, as de melhor qualidade primeiro (a ordem do dispositivo se mantém entre iguais). */
 export function japaneseVoices<T extends VoiceInfo>(voices: readonly T[]): T[] {
   const japanese = voices.filter((v) => isJapaneseLanguage(v.language));
   return [...japanese.filter(isEnhanced), ...japanese.filter((v) => !isEnhanced(v))];
 }
 
 /**
- * A voz japonesa a usar: a escolhida pela pessoa (se ainda existir) ou a melhor disponível. Null se o aparelho não tem
+ * A voz japonesa a usar: a escolhida pela pessoa (se ainda existir) ou a melhor disponível. Null se o dispositivo não tem
  * nenhuma.
  */
 export function pickJapaneseVoice<T extends VoiceInfo>(voices: readonly T[], preferredId?: string | null): T | null {
@@ -29,19 +31,32 @@ export function pickJapaneseVoice<T extends VoiceInfo>(voices: readonly T[], pre
 
 export type VoiceStatus = 'checking' | 'available' | 'missing';
 
-/** Passos para instalar a voz no Android (os nomes dos menus variam um pouco entre aparelhos). */
-export const VOICE_INSTALL_STEPS: readonly string[] = [
+/** Passos para instalar a voz no Android (os nomes dos menus variam um pouco entre dispositivos). */
+const ANDROID_INSTALL_STEPS: readonly string[] = [
   'Abra as Configurações do Android.',
   'Vá em Sistema → Idiomas → Saída de conversão de texto em voz.',
   'Toque na engrenagem do mecanismo do Google.',
   'Escolha "Instalar dados de voz" e depois "Japonês".',
 ];
 
+/** Passos para instalar a voz japonesa no Windows 11 (no Windows 10, o idioma japonês traz a voz junto: Configurações → Hora e idioma → Idioma). */
+const WINDOWS_INSTALL_STEPS: readonly string[] = [
+  'Abra as Configurações do Windows (tecla Windows + I).',
+  'Vá em Hora e idioma → Idioma e região, escolha “Adicionar um idioma” e instale o Japonês (日本語) com a opção de conversão de texto em fala marcada.',
+  'Depois vá em Hora e idioma → Fala → Gerenciar vozes → Adicionar vozes e escolha uma voz em japonês (por exemplo, Nanami, Haruka ou Keita).',
+  'Reinicie o Moji Dojo e clique em “Verificar de novo”.',
+];
+
+export const VOICE_INSTALL_STEPS: readonly string[] = isWebPlatform ? WINDOWS_INSTALL_STEPS : ANDROID_INSTALL_STEPS;
+
+/** Nome da voz do próprio sistema, para os textos: "Voz do Windows" ou "Voz do Android". */
+export const SYSTEM_VOICE_NAME = isWebPlatform ? 'Voz do Windows' : 'Voz do Android';
+
 /** Nome para a lista de vozes: os identificadores do Android ("ja-jp-x-jab-network") não dizem nada a quem usa. */
 export function voiceLabel(voice: VoiceInfo, index: number): string {
   const traits = [
     voice.quality === 'Enhanced' ? 'melhor qualidade' : null,
-    /network/i.test(voice.identifier) ? 'online' : /local/i.test(voice.identifier) ? 'no aparelho' : null,
+    /network/i.test(voice.identifier) ? 'online' : /local/i.test(voice.identifier) ? 'no dispositivo' : null,
   ].filter(Boolean);
   return `Voz ${index + 1}${traits.length > 0 ? ` (${traits.join(', ')})` : ''}`;
 }

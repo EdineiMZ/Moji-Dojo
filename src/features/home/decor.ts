@@ -141,7 +141,7 @@ export type TimeOfDay = 'dawn' | 'day' | 'dusk' | 'night';
 
 export const TIME_LABELS: Readonly<Record<TimeOfDay, string>> = { dawn: 'amanhecer', day: 'dia', dusk: 'entardecer', night: 'noite' };
 
-/** A hora do relógio do celular vira a luz da casa: amanhecer (5h às 7h), dia, entardecer (17h às 19h) e noite. */
+/** A hora do relógio do dispositivo vira a luz da casa: amanhecer (5h às 7h), dia, entardecer (17h às 19h) e noite. */
 export function timeOfDay(date: Date): TimeOfDay {
   const hour = date.getHours();
   if (hour >= 5 && hour < 7) return 'dawn';

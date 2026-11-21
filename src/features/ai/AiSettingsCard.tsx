@@ -62,7 +62,7 @@ export function AiSettingsCard() {
     }
     const ok = await save(provider, key);
     setDraft('');
-    setStatus(ok ? { kind: 'ok', text: 'Chave guardada com segurança neste aparelho.' } : { kind: 'error', text: 'Não consegui guardar a chave neste aparelho.' });
+    setStatus(ok ? { kind: 'ok', text: 'Chave guardada com segurança neste dispositivo.' } : { kind: 'error', text: 'Não consegui guardar a chave neste dispositivo.' });
   };
 
   const test = async () => {
@@ -174,7 +174,7 @@ export function AiSettingsCard() {
             ) : null}
           </View>
           <AppText variant="caption" color="muted">
-            A chave fica no armazenamento seguro do Android, só neste aparelho. Ela <Bold>não entra no backup</Bold> nem é enviada a ninguém além de {isCustom ? 'do servidor que você informou' : info.label.split(' ')[0]}.
+            A chave fica no armazenamento seguro do Android, só neste dispositivo. Ela <Bold>não entra no backup</Bold> nem é enviada a ninguém além de {isCustom ? 'do servidor que você informou' : info.label.split(' ')[0]}.
           </AppText>
           {isCustom ? null : (
             <AppText variant="caption" color="primary" accessibilityRole="link" onPress={() => openLink(info.keyUrl)} style={styles.link}>

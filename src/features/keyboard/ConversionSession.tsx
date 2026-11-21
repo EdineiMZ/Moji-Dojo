@@ -70,7 +70,7 @@ export function ConversionSession() {
   return (
     <Card enterIndex={0}>
       <AppText color="muted">
-        No teclado do celular você digita a <Bold>leitura</Bold> e escolhe a escrita nas sugestões. Treine aqui.
+        No teclado do dispositivo você digita a <Bold>leitura</Bold> e escolhe a escrita nas sugestões. Treine aqui.
       </AppText>
       <AppText variant="caption" color="muted">
         PALAVRA

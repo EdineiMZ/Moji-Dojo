@@ -69,7 +69,7 @@ export function pushWidget(progress: WidgetProgress, now: number = Date.now()): 
     const payload = widgetPayload(progress, now);
     native.update(payload.dueNow, payload.upcoming.join(','), payload.streak);
   } catch {
-    // sem widget neste aparelho
+    // sem widget neste dispositivo
   }
 }
 

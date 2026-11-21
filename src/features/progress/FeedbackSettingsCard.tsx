@@ -57,7 +57,7 @@ export function FeedbackSettingsCard() {
       />
       <SwitchRow
         label="Gravações de falantes nativos"
-        description="Nas palavras que têm gravação, toca a voz de uma pessoa em vez da voz do aparelho. Desligado: sempre a voz do aparelho."
+        description="Nas palavras que têm gravação, toca a voz de uma pessoa em vez da voz do dispositivo. Desligado: sempre a voz do dispositivo."
         value={nativeAudio}
         onChange={setNativeAudio}
       />

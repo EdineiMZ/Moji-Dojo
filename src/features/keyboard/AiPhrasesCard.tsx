@@ -15,7 +15,7 @@ import { spacing } from '@/theme';
 
 /**
  * Pede à IA frases novas para digitar, sobre um tema. As frases voltam em hiragana, validadas para o teclado de flick, e
- * ficam guardadas no aparelho (dá para treinar depois, sem internet). O app avisa quando a frase tem palavra fora do vocabulário.
+ * ficam guardadas no dispositivo (dá para treinar depois, sem internet). O app avisa quando a frase tem palavra fora do vocabulário.
  */
 export function AiPhrasesCard() {
   const router = useRouter();

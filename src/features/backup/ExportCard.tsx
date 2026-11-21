@@ -12,7 +12,7 @@ import { describeCounts, hasProgress } from './describe';
 
 /**
  * Exporta o progresso como um código de texto ("MDJ1:...") que dá para guardar em qualquer lugar. É o que
- * permite trocar de celular ou reinstalar o app sem perder nada: o código é importado de volta no card abaixo.
+ * permite trocar de dispositivo ou reinstalar o app sem perder nada: o código é importado de volta no card abaixo.
  */
 export function ExportCard() {
   const { colors } = useTheme();
@@ -55,7 +55,7 @@ export function ExportCard() {
       title: 'Backup do Moji Dojo',
       extensions: [BACKUP_FILE_EXTENSION],
     });
-    if (outcome === 'saved') setFileNote('Arquivo salvo. Leve-o para o outro aparelho e use “Importar backup”.');
+    if (outcome === 'saved') setFileNote('Arquivo salvo. Leve-o para o outro dispositivo e use “Importar backup”.');
     else if (outcome === 'text-after-error') setFileNote('Não consegui salvar o arquivo aí; o código foi copiado.');
   };
 
@@ -75,7 +75,7 @@ export function ExportCard() {
         <>
           <AppText color="muted">
             Gere um código com todo o seu progresso e guarde em um lugar seguro (notas, e-mail, nuvem). Se trocar de
-            celular ou reinstalar o app, é só importar o código de volta.
+            dispositivo ou reinstalar o app, é só importar o código de volta.
           </AppText>
           <View style={styles.lines}>
             {describeCounts(counts).map((line) => (

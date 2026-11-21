@@ -1,10 +1,18 @@
+import { openUrl } from '@tauri-apps/plugin-opener';
+import { isDesktop } from './isDesktop';
 import type { LinksAdapter } from './types';
 
-/** Abre o endereço numa aba nova, sem dar à página aberta acesso à nossa (noopener). */
+/**
+ * No app de Windows abre pelo sistema (navegador padrão; também as páginas ms-settings: das Configurações). No navegador comum,
+ * abre numa aba nova, sem dar à página aberta acesso à nossa (noopener).
+ */
 export const links: LinksAdapter = {
-  openUrl: (url) => {
+  openUrl: async (url) => {
+    if (isDesktop()) {
+      await openUrl(url);
+      return;
+    }
     window.open(url, '_blank', 'noopener,noreferrer');
-    return Promise.resolve();
   },
 };
 

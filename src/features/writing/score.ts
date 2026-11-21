@@ -4,7 +4,7 @@ import { alignToModel, assignMinCost, meanDistance, resample, sliceStroke } from
 
 /**
  * Distância média (em unidades do KanjiVG, quadro de 109) a partir da qual um traço não vale nada.
- * Quanto menor, mais exigente. Calibrar com o desenho no celular.
+ * Quanto menor, mais exigente. Calibrar com o desenho no dispositivo.
  */
 export const MAX_STROKE_DISTANCE = 18;
 /** Até esta distância média o traço conta como "no lugar" (para o feedback ✓ / ↺ / ✗). */

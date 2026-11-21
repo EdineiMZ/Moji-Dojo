@@ -65,18 +65,18 @@ export function CreditsView() {
         </Credit>
       </Collapsible>
 
-      <Collapsible title="Câmera, fala e privacidade" hint="O que sai do aparelho">
+      <Collapsible title="Câmera, fala e privacidade" hint="O que sai do dispositivo">
         <Credit>
-          <Bold>Câmera para ler:</Bold> reconhecimento de texto do Google ML Kit, com o modelo japonês dentro do app. O reconhecimento roda no aparelho e funciona sem internet.
+          <Bold>Câmera para ler:</Bold> reconhecimento de texto do Google ML Kit, com o modelo japonês dentro do app. O reconhecimento roda no dispositivo e funciona sem internet.
         </Credit>
         <Credit>
-          <Bold>Dados técnicos do ML Kit:</Bold> segundo o Google, o ML Kit coleta dados técnicos de uso (modelo do aparelho, versão do Android, nome e versão do app, um identificador por instalação e métricas de desempenho) e os envia ao Google por HTTPS (developers.google.com/ml-kit/android-data-disclosure). O conteúdo das imagens não está entre os dados que o Google lista.
+          <Bold>Dados técnicos do ML Kit:</Bold> segundo o Google, o ML Kit coleta dados técnicos de uso (modelo do dispositivo, versão do Android, nome e versão do app, um identificador por instalação e métricas de desempenho) e os envia ao Google por HTTPS (developers.google.com/ml-kit/android-data-disclosure). O conteúdo das imagens não está entre os dados que o Google lista.
         </Credit>
         <Credit>
           <Bold>Reconhecimento de fala (Ouvir → Falar):</Bold> usa o serviço de fala do Android (Google); o app não guarda o áudio.
         </Credit>
         <Credit>
-          <Bold>IA opcional:</Bold> se você cadastrar uma chave, o texto do pedido é enviado ao provedor que escolheu (Gemini, Claude ou GPT), com a sua chave. A chave fica no armazenamento seguro do aparelho e fora do backup.
+          <Bold>IA opcional:</Bold> se você cadastrar uma chave, o texto do pedido é enviado ao provedor que escolheu (Gemini, Claude ou GPT), com a sua chave. A chave fica no armazenamento seguro do dispositivo e fora do backup.
         </Credit>
       </Collapsible>
 

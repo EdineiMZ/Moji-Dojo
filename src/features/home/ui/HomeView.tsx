@@ -318,7 +318,7 @@ function WeatherSection({ weathers, on, petals, onPick }: { weathers: readonly s
     <View style={styles.skins}>
       <AppText style={styles.name}>Clima da casa</AppText>
       <AppText variant="caption" color="muted">
-        A luz da casa segue a hora do dia do seu celular (amanhecer, dia, entardecer e noite). Os climas ficam por cima, em todos os cômodos.
+        A luz da casa segue a hora do dia do seu dispositivo (amanhecer, dia, entardecer e noite). Os climas ficam por cima, em todos os cômodos.
       </AppText>
       <ChipRow wrap options={options} value={on ?? ''} onChange={onPick} />
     </View>

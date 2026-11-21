@@ -1,3 +1,4 @@
+import { SYSTEM_VOICE_NAME } from '@/features/speech/voices';
 import { PRESETS, presetOf, timeChoiceOf } from '@/features/reminders/presets';
 import type { SettingsData } from '@/store/settingsStore';
 import { COLOR_THEMES } from '@/theme/colors';
@@ -46,7 +47,7 @@ export function summaryOf(area: SettingsArea, s: Summarized): string {
       return `${label} · ${time}`;
     }
     case 'voice':
-      return `${s.voiceEngine === 'voicevox' ? 'Voz de anime (VOICEVOX)' : 'Voz do Android'} · ${s.speechSpeed === 'slow' ? 'devagar' : 'velocidade normal'}`;
+      return `${s.voiceEngine === 'voicevox' ? 'Voz de anime (VOICEVOX)' : SYSTEM_VOICE_NAME} · ${s.speechSpeed === 'slow' ? 'devagar' : 'velocidade normal'}`;
     case 'study':
       return `Romaji: ${AID[s.romajiMode]} · ${s.showKanji ? `furigana: ${AID[s.furiganaMode]}` : 'só kana'}`;
     case 'sounds':

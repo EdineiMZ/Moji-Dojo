@@ -18,7 +18,7 @@ const pad = (n: number): string => String(n).padStart(2, '0');
 
 /**
  * Ajustes dos lembretes, no mínimo: escolher um dos três jeitos (sem, leves, normais) e um horário pronto. O resto (hora exata,
- * dias, silêncio) fica atrás de "Personalizar". Tudo é feito no aparelho, sem internet e sem conta.
+ * dias, silêncio) fica atrás de "Personalizar". Tudo é feito no dispositivo, sem internet e sem conta.
  */
 export function RemindersCard() {
   const { colors } = useTheme();
@@ -47,7 +47,7 @@ export function RemindersCard() {
     const granted = await requestPermission();
     setPermission(granted ? 'granted' : await permissionState());
     if (!granted) {
-      setMessage('Sem permissão, o Android não deixa o app avisar. Libere as notificações do Moji Dojo nos ajustes do celular.');
+      setMessage('Sem permissão, o Android não deixa o app avisar. Libere as notificações do Moji Dojo nos ajustes do dispositivo.');
       setReminders({ enabled: false, asked: true });
       return;
     }
@@ -79,7 +79,7 @@ export function RemindersCard() {
   return (
     <Card enterIndex={0}>
       <AppText variant="title">Lembretes</AppText>
-      <AppText color="muted">O Mochi avisa no celular para você treinar um pouco por dia. Tudo no aparelho, sem internet e sem conta.</AppText>
+      <AppText color="muted">O Mochi avisa no dispositivo para você treinar um pouco por dia. Tudo no dispositivo, sem internet e sem conta.</AppText>
 
       <ChipRow wrap options={PRESETS.map((p) => ({ value: p.value, label: p.label }))} value={preset} onChange={(v) => void choose(v)} />
       {info ? (
@@ -88,7 +88,7 @@ export function RemindersCard() {
         </AppText>
       ) : null}
       {permission === 'denied' ? (
-        <AppText color="bad">As notificações estão bloqueadas para o app. Libere nos ajustes do celular (Apps → Moji Dojo → Notificações).</AppText>
+        <AppText color="bad">As notificações estão bloqueadas para o app. Libere nos ajustes do dispositivo (Apps → Moji Dojo → Notificações).</AppText>
       ) : null}
 
       {reminders.enabled ? (
@@ -185,7 +185,7 @@ export function RemindersCard() {
         </AppText>
       ) : null}
       <AppText variant="caption" color="muted">
-        Quem passa dias sem abrir o app recebe menos avisos, e nunca mensagens de cobrança. Se os lembretes não chegarem, alguns celulares
+        Quem passa dias sem abrir o app recebe menos avisos, e nunca mensagens de cobrança. Se os lembretes não chegarem, alguns dispositivos
         (Xiaomi, Samsung, Huawei) cortam alarmes em segundo plano: tire o Moji Dojo da economia de bateria.
       </AppText>
     </Card>

@@ -9,26 +9,29 @@ interface VoiceState {
   status: VoiceStatus;
   /** Voz japonesa em uso; null enquanto verifica ou se não existe. */
   voice: VoiceInfo | null;
-  /** Todas as vozes japonesas do aparelho, as melhores primeiro. */
+  /** Todas as vozes japonesas do dispositivo, as melhores primeiro. */
   voices: VoiceInfo[];
   /** Troca a voz em uso (null = a melhor disponível) e guarda a escolha nos Ajustes. */
   choose: (identifier: string | null) => void;
   /** O usuário fechou o aviso nesta sessão. */
   dismissed: boolean;
-  /** Procura uma voz japonesa no aparelho. Pode ser chamada de novo após instalar a voz. */
+  /** Procura uma voz japonesa no dispositivo. Pode ser chamada de novo após instalar a voz. */
   check: () => Promise<void>;
   dismiss: () => void;
 }
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+/** No computador a lista de vozes do sistema carrega devagar e, sem nenhuma voz instalada, pode nem chegar: esperamos só um pouco. */
+const withTimeout = <T,>(promise: Promise<T>, ms: number, fallback: T): Promise<T> => Promise.race([promise, wait(ms).then(() => fallback)]);
+
 async function findVoices(): Promise<VoiceInfo[]> {
   try {
-    let voices = await Speech.getAvailableVoicesAsync();
-    // Logo ao abrir o app, o Android às vezes responde com a lista vazia: tenta mais uma vez.
+    let voices = await withTimeout(Speech.getAvailableVoicesAsync(), 2500, []);
+    // Logo ao abrir o app, o Android às vezes responde com a lista vazia (e o Windows carrega a lista aos poucos): tenta mais uma vez.
     if (voices.length === 0) {
       await wait(800);
-      voices = await Speech.getAvailableVoicesAsync();
+      voices = await withTimeout(Speech.getAvailableVoicesAsync(), 4000, []);
     }
     return japaneseVoices(voices);
   } catch {
@@ -64,7 +67,7 @@ export function ensureVoiceChecked(): void {
   warmUpVoicevox();
 }
 
-/** Uma tentativa de fala: a voz do aparelho (ou não) e o texto, no jeito normal ou reforçado. */
+/** Uma tentativa de fala: a voz do dispositivo (ou não) e o texto, no jeito normal ou reforçado. */
 interface Attempt {
   withVoice: boolean;
   strong: boolean;

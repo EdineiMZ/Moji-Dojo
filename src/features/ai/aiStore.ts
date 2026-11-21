@@ -120,7 +120,7 @@ export function mergePhrases(current: readonly AiPhrase[], added: readonly AiPhr
 }
 
 /**
- * O que a IA gerou e ficou guardado no aparelho: respostas repetidas (cache) e as frases para treinar. Fica fora do
+ * O que a IA gerou e ficou guardado no dispositivo: respostas repetidas (cache) e as frases para treinar. Fica fora do
  * progresso e do backup: é conteúdo descartável, que a IA refaz quando precisar.
  */
 export function createAiStore(storage: StateStorage) {

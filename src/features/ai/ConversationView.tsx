@@ -51,7 +51,7 @@ function Picker({ onPick }: { onPick: (s: Scenario) => void }) {
     <Card enterIndex={0}>
       <AppText variant="title">Conversa</AppText>
       <AppText color="muted">
-        Escolha uma cena. A IA faz o outro personagem em japonês simples, você responde digitando e ouve a fala dela com a voz do aparelho. A cada frase sua, ela corrige e explica.
+        Escolha uma cena. A IA faz o outro personagem em japonês simples, você responde digitando e ouve a fala dela com a voz do dispositivo. A cada frase sua, ela corrige e explica.
       </AppText>
       {SCENARIOS.map((s) => (
         <PressableScale key={s.id} accessibilityRole="button" accessibilityLabel={`${s.title}. ${s.goal}`} onPress={() => onPick(s)} style={styles.scenario}>

@@ -138,7 +138,7 @@ export function BackupCard() {
           {hasProgress(current) || currentWords > 0 ? (
             <View style={[styles.warning, { backgroundColor: colors.primarySoft }]}>
               <AppText>
-                <Bold>Isso substitui o progresso deste aparelho</Bold>, que hoje tem:
+                <Bold>Isso substitui o progresso deste dispositivo</Bold>, que hoje tem:
               </AppText>
               <Lines lines={describeCounts({ ...current, words: currentWords })} />
             </View>

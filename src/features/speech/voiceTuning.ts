@@ -1,4 +1,4 @@
-/** Ajustes da voz VOICEVOX além da velocidade: altura e entonação (ficam no aparelho, junto das preferências). */
+/** Ajustes da voz VOICEVOX além da velocidade: altura e entonação (ficam no dispositivo, junto das preferências). */
 
 /** Altura da voz (`pitchScale`): 0 é a original; o motor aceita de -0,15 a 0,15. */
 export const PITCH_OPTIONS = [

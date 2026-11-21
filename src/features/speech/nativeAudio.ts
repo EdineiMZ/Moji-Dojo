@@ -60,7 +60,7 @@ export function playRecording(rec: WordRecording, rate: number): boolean {
   }
 }
 
-/** Toca um arquivo de áudio gerado no aparelho (a voz VOICEVOX). Devolve false se falhar. */
+/** Toca um arquivo de áudio gerado no dispositivo (a voz VOICEVOX). Devolve false se falhar. */
 export function playFile(uri: string): boolean {
   try {
     ensureAudioMode();

@@ -24,7 +24,7 @@ const MODES = [
 const DESCRIPTIONS: Readonly<Record<Mode, string>> = {
   choose: 'Você lê a frase em japonês e escolhe a tradução certa entre quatro.',
   free: 'Você lê e ouve a frase, escreve o que entendeu (se quiser), confere com a tradução e diz se acertou.',
-  write: 'Você lê a tradução em português e escreve a frase em japonês, com o teclado do app ou o do celular. A conferência aceita kana ou kanji, com ou sem espaços e pontuação.',
+  write: 'Você lê a tradução em português e escreve a frase em japonês, com o teclado do app ou o do dispositivo. A conferência aceita kana ou kanji, com ou sem espaços e pontuação.',
 };
 
 const toTarget = (item: TranslationItem): TypingTarget => ({

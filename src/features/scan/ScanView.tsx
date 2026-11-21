@@ -16,7 +16,7 @@ import { hasJapanese, recognizeText, scanAvailable } from './textScan';
 
 const PICK_OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: true, quality: 0.9 };
 
-/** Câmera para ler: fotografe um texto em japonês (cardápio, placa, aviso), o app lê no aparelho e cada palavra vira tocável. */
+/** Câmera para ler: fotografe um texto em japonês (cardápio, placa, aviso), o app lê no dispositivo e cada palavra vira tocável. */
 export function ScanView() {
   const { colors } = useTheme();
   const scrollIntoView = useScrollIntoView();
@@ -94,7 +94,7 @@ export function ScanView() {
       <Card enterIndex={0}>
         <AppText variant="title">Câmera para ler</AppText>
         <AppText color="muted">
-          Fotografe um texto em japonês (cardápio, placa, aviso). A leitura acontece no seu aparelho, sem internet. Depois do recorte, toque nas palavras para ver a leitura e o significado.
+          Fotografe um texto em japonês (cardápio, placa, aviso). A leitura acontece no seu dispositivo, sem internet. Depois do recorte, toque nas palavras para ver a leitura e o significado.
         </AppText>
         <View style={styles.row}>
           <Button label={busy ? 'Lendo...' : '📷 Fotografar'} style={styles.flex} onPress={() => void read('camera')} disabled={busy} />
@@ -105,7 +105,7 @@ export function ScanView() {
         </AppText>
         <LearnMore label="Sobre a privacidade do leitor">
           <AppText variant="caption" color="muted">
-            A foto é lida no aparelho e o app não a envia a ninguém. O leitor é o Google ML Kit, que, segundo o Google, envia dados técnicos de uso (modelo do aparelho, versão do Android, nome e versão do app, um identificador da instalação e medidas de desempenho). O conteúdo da foto e o texto lido não estão na lista do que o Google diz coletar. Não há como desligar isso no ML Kit. Os detalhes estão em Ajustes → Créditos e licenças.
+            A foto é lida no dispositivo e o app não a envia a ninguém. O leitor é o Google ML Kit, que, segundo o Google, envia dados técnicos de uso (modelo do dispositivo, versão do Android, nome e versão do app, um identificador da instalação e medidas de desempenho). O conteúdo da foto e o texto lido não estão na lista do que o Google diz coletar. Não há como desligar isso no ML Kit. Os detalhes estão em Ajustes → Créditos e licenças.
           </AppText>
         </LearnMore>
         {error ? (

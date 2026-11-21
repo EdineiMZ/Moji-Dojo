@@ -8,7 +8,7 @@ import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
 import { checkTyping, type TypingCheck } from './flick';
 
 /**
- * Desafios com o teclado de verdade do celular: ative o japonês (Gboard), digite a palavra e confira.
+ * Desafios com o teclado de verdade do dispositivo: ative o japonês (Gboard), digite a palavra e confira.
  * Quando erra, o app diz o que provavelmente faltou (trocar o teclado, converter, escolher o kanji).
  */
 export function ChallengeView() {
@@ -48,7 +48,7 @@ export function ChallengeView() {
   return (
     <Card enterIndex={0}>
       <AppText color="muted">
-        Agora com o <Bold>seu teclado de verdade</Bold>. Ative o japonês no teclado do celular, digite e confira.
+        Agora com o <Bold>seu teclado de verdade</Bold>. Ative o japonês no teclado do dispositivo, digite e confira.
       </AppText>
       <View style={styles.counter}>
         <AppText variant="caption" color="muted">

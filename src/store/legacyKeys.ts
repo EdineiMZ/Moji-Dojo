@@ -1,6 +1,6 @@
 import type { StateStorage } from 'zustand/middleware';
 
-/** Armazenamento síncrono (o do app usa a API síncrona do SQLite no celular, ver `@/platform/storage`). */
+/** Armazenamento síncrono (o do app usa a API síncrona do SQLite no dispositivo, ver `@/platform/storage`). */
 export interface SyncStorage extends StateStorage {
   getItem: (name: string) => string | null;
   setItem: (name: string, value: string) => void;

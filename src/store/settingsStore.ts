@@ -35,7 +35,7 @@ export type VoiceEngine = 'system' | 'voicevox';
 /** Estilo padrão do VOICEVOX: ずんだもん (ノーマル). */
 export const DEFAULT_VOICEVOX_STYLE = 3;
 
-/** Teclado para digitar em japonês nos exercícios: o do app (flick) ou o do celular. */
+/** Teclado para digitar em japonês nos exercícios: o do app (flick) ou o do dispositivo. */
 export type TypingInput = 'pad' | 'system';
 
 export interface SettingsData {
@@ -74,7 +74,7 @@ export interface SettingsData {
   voicevoxStaffStyle: number | null;
   /** Personagens favoritos (slug), que aparecem primeiro nas listas. */
   favoriteVoices: string[];
-  /** Usa gravações de falantes nativos nas palavras que as têm (senão, sempre a voz do aparelho). */
+  /** Usa gravações de falantes nativos nas palavras que as têm (senão, sempre a voz do dispositivo). */
   nativeAudio: boolean;
   /** Lembretes de estudo (notificações locais). */
   reminders: ReminderSettings;

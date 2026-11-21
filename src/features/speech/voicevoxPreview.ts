@@ -17,7 +17,7 @@ export class SampleUnavailable extends Error {
 }
 
 /**
- * Toca uma amostra do personagem: com a voz já baixada e o motor pronto, sintetiza a frase de teste no aparelho; senão baixa
+ * Toca uma amostra do personagem: com a voz já baixada e o motor pronto, sintetiza a frase de teste no dispositivo; senão baixa
  * a amostra do site oficial (precisa de internet; fica em cache). Lança um Error com texto em português se não der.
  */
 export async function playSpeakerPreview(slug: string, firstStyleId: number, installed: boolean): Promise<void> {

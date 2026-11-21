@@ -1,4 +1,4 @@
-/** Destinos da barra lateral (as mesmas abas do celular, mais Mochi e Ajustes). */
+/** Destinos da barra lateral (as mesmas abas do dispositivo, mais Mochi e Ajustes). */
 export interface NavItem {
   href: '/' | '/trail' | '/listen' | '/phrases' | '/keyboard' | '/mochi' | '/settings' | '/shortcuts';
   title: string;

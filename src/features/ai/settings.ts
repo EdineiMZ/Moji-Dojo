@@ -1,6 +1,6 @@
 import { PROVIDERS, PROVIDER_IDS, type AiProvider } from './providers';
 
-/** Preferências da IA (a chave NÃO fica aqui: vai para o armazenamento seguro do aparelho e fora do backup). */
+/** Preferências da IA (a chave NÃO fica aqui: vai para o armazenamento seguro do dispositivo e fora do backup). */
 export interface AiSettings {
   /** Interruptor geral: desligado, nenhum recurso de IA aparece ou funciona. */
   enabled: boolean;
@@ -52,9 +52,9 @@ export function sanitizeAi(raw: unknown): AiSettings {
   };
 }
 
-/** Uso do dia (só neste aparelho): quantos pedidos e tokens. */
+/** Uso do dia (só neste dispositivo): quantos pedidos e tokens. */
 export interface AiUsage {
-  /** Dia no formato AAAA-MM-DD, no fuso do aparelho. */
+  /** Dia no formato AAAA-MM-DD, no fuso do dispositivo. */
   day: string;
   calls: number;
   tokensIn: number;

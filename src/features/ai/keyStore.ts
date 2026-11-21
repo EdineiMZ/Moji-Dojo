@@ -4,7 +4,7 @@ import { PROVIDER_IDS, type AiProvider } from './providers';
 
 const storageName = (provider: AiProvider): string => `moji_ai_key_${provider}`;
 
-/** Lê a chave do armazenamento seguro do aparelho (Android Keystore). Falha vira "sem chave". */
+/** Lê a chave do armazenamento seguro do dispositivo (Android Keystore). Falha vira "sem chave". */
 export async function readKey(provider: AiProvider): Promise<string | null> {
   try {
     return (await SecureStore.getItemAsync(storageName(provider))) || null;

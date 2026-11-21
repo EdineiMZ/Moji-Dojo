@@ -108,7 +108,7 @@ export type SeriesKind = 'punct' | 'numbers';
 
 export const SERIES: readonly { id: SeriesKind; title: string; description: string }[] = [
   { id: 'punct', title: 'Pontuação', description: 'Frases inteiras com o sinal do fim: 。 ？ ！ (tecla 、: deslize para a esquerda, para cima ou para a direita). O sinal vem da tradução: pergunta, exclamação ou afirmação.' },
-  { id: 'numbers', title: 'Números', description: 'Contar em kana: ひとつ, ふたつ, ひとり, ふたり... O teclado de flick não tem dígitos; no celular, os números saem pelo teclado de números.' },
+  { id: 'numbers', title: 'Números', description: 'Contar em kana: ひとつ, ふたつ, ひとり, ふたり... O teclado de flick não tem dígitos; no dispositivo, os números saem pelo teclado de números.' },
 ];
 
 const PUNCTUATION = /[、。？！…「」〜ー]/;

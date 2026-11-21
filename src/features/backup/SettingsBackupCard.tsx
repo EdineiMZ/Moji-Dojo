@@ -8,7 +8,7 @@ import { applySettings, exportSettings, parseSettings, SETTINGS_BACKUP_ERROR_MES
 
 /**
  * Exporta e importa só as configurações (tema, voz, leitura, lembretes, metas, IA...), sem o progresso: um código curto
- * ("MDJC1:") para levar as preferências a outro aparelho.
+ * ("MDJC1:") para levar as preferências a outro dispositivo.
  */
 export function SettingsBackupCard() {
   const { colors } = useTheme();
@@ -48,7 +48,7 @@ export function SettingsBackupCard() {
     <Card enterIndex={1}>
       <AppText variant="title">Só as configurações</AppText>
       <AppText color="muted">
-        Leve o tema, a voz, a leitura, os lembretes, as metas e a IA para outro aparelho, sem mexer no progresso. Ficam de fora a chave da IA, o seu nome e a voz do Android escolhida.
+        Leve o tema, a voz, a leitura, os lembretes, as metas e a IA para outro dispositivo, sem mexer no progresso. Ficam de fora a chave da IA, o seu nome e a voz do Android escolhida.
       </AppText>
 
       {code === null ? (

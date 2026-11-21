@@ -97,7 +97,7 @@ export function OnboardingView({ onFinish }: { onFinish: () => void }) {
             style={[styles.input, { color: colors.ink, backgroundColor: colors.background, borderColor: colors.field }]}
           />
           <AppText variant="caption" color="muted">
-            O nome fica só no seu aparelho. O Mochi usa nas mensagens e nos lembretes.
+            O nome fica só no seu dispositivo. O Mochi usa nas mensagens e nos lembretes.
           </AppText>
         </Card>
       ) : null}
@@ -120,7 +120,7 @@ export function OnboardingView({ onFinish }: { onFinish: () => void }) {
             </Card>
           ))}
           <AppText variant="caption" color="muted">
-            Tudo funciona sem internet e fica só no seu aparelho.
+            Tudo funciona sem internet e fica só no seu dispositivo.
           </AppText>
         </View>
       ) : null}
@@ -152,7 +152,7 @@ export function OnboardingView({ onFinish }: { onFinish: () => void }) {
 
       {id === 'reminders' ? (
         <Card enterIndex={0}>
-          <AppText>O Mochi pode avisar no celular quando for hora de treinar. Como você prefere?</AppText>
+          <AppText>O Mochi pode avisar no dispositivo quando for hora de treinar. Como você prefere?</AppText>
           <ChipRow options={PRESETS.map((p) => ({ value: p.value, label: p.label }))} value={answers.reminder} onChange={(v) => void chooseReminder(v)} />
           <AppText variant="caption" color="muted">
             {PRESETS.find((p) => p.value === answers.reminder)?.description}

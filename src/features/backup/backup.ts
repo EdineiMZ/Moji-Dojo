@@ -38,7 +38,7 @@ function srsEntry(b: number, due: number, lapses: unknown, fsrs: Record<string, 
   const t = fsrs?.t;
   const memory =
     typeof s === 'number' && Number.isFinite(s) && s > 0 && s <= 36500 && typeof d === 'number' && Number.isFinite(d) && d >= 1 && d <= 10 && isCount(t)
-      ? { s, d, t: Math.min(t, now) } // ninguém revisou no futuro: um relógio errado no aparelho de origem não zera o tempo decorrido
+      ? { s, d, t: Math.min(t, now) } // ninguém revisou no futuro: um relógio errado no dispositivo de origem não zera o tempo decorrido
       : {};
   return { b: Math.min(Math.max(Math.round(b), 1), LAST_BOX), due: clampDue(due, now), ...(l > 0 ? { l } : {}), ...memory };
 }

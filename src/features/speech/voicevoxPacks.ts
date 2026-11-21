@@ -6,7 +6,7 @@ export const RECOMMENDED_PACK = '0.vvm';
 /** Termos de uso gerais das vozes, no repositório oficial (os de cada personagem estão em `speakerInfo(...).termsUrl`). */
 export const VOICEVOX_TERMS_URL = 'https://github.com/VOICEVOX/voicevox_vvm/blob/main/TERMS.txt';
 
-/** Onde cada arquivo é baixado: a release oficial, direto para o aparelho (o app não tem servidor). */
+/** Onde cada arquivo é baixado: a release oficial, direto para o dispositivo (o app não tem servidor). */
 export const packUrl = (file: string): string => `https://github.com/VOICEVOX/voicevox_vvm/releases/download/${VOICE_PACKS_RELEASE}/${file}`;
 
 export const packByFile = (file: string): VoicePack | undefined => VOICE_PACKS.find((p) => p.file === file);
@@ -64,5 +64,5 @@ export function downloadWarning(network: 'wifi' | 'cellular' | 'none' | 'unknown
   return null;
 }
 
-/** Espaço livre mínimo para baixar um arquivo: ele mais uma folga, porque o aparelho também guarda áudios em cache. */
+/** Espaço livre mínimo para baixar um arquivo: ele mais uma folga, porque o dispositivo também guarda áudios em cache. */
 export const requiredFreeBytes = (pack: VoicePack): number => pack.bytes + 150 * 1048576;

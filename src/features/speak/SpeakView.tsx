@@ -18,7 +18,7 @@ type Stage = 'ready' | 'listening' | 'done';
 
 /**
  * Falar: aparece o sentido em português, você diz a frase em japonês e o reconhecimento de fala do Android confere com o
- * texto esperado. É aproximado (depende do aparelho, do Google e às vezes da internet): serve de guia, não de nota.
+ * texto esperado. É aproximado (depende do dispositivo, do Google e às vezes da internet): serve de guia, não de nota.
  */
 export function SpeakView() {
   const { colors } = useTheme();
@@ -117,7 +117,7 @@ export function SpeakView() {
         <AppText variant="caption" color="muted">
           Usa o reconhecimento de fala do Android, que pode precisar de internet e do app Google. O resultado é aproximado:
           o reconhecedor às vezes erra mesmo quando você falou certo, e às vezes aceita uma pronúncia ruim. Use como guia, e
-          não como nota. Sua voz é enviada ao serviço de reconhecimento do aparelho; o app não guarda a gravação.
+          não como nota. Sua voz é enviada ao serviço de reconhecimento do dispositivo; o app não guarda a gravação.
         </AppText>
       </Card>
     );

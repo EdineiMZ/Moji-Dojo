@@ -1,4 +1,4 @@
-/** O perfil de quem usa o app (fica no aparelho, junto das preferências; não vai para o backup). */
+/** O perfil de quem usa o app (fica no dispositivo, junto das preferências; não vai para o backup). */
 export interface Profile {
   /** Nome que o Mochi usa para chamar a pessoa. Vazio = sem nome. */
   username: string;

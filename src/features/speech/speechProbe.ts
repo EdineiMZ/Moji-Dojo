@@ -18,7 +18,7 @@ export const PROBE_RATES = [0.9, 0.65] as const;
 
 const TIMEOUT_MS = 6000;
 
-/** Fala um texto direto na voz do aparelho (sem o reforço do app) e mede o que aconteceu. */
+/** Fala um texto direto na voz do dispositivo (sem o reforço do app) e mede o que aconteceu. */
 export function probeSpeech(text: string, rate: number, withVoice = true): Promise<ProbeResult> {
   const { voice } = useVoiceStore.getState();
   return new Promise((resolve) => {

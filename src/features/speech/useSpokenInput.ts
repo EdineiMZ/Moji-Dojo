@@ -13,7 +13,7 @@ export function speechErrorMessage(code: string): string {
 
 /**
  * Fala em japonês vira texto: `toggle` começa (ou para) de ouvir e `onText` recebe o que foi dito. Usa o serviço de fala do
- * Android, que pode enviar o áudio ao Google conforme a configuração do aparelho.
+ * Android, que pode enviar o áudio ao Google conforme a configuração do dispositivo.
  */
 export function useSpokenInput(onText: (text: string) => void, max: number) {
   const [listening, setListening] = useState(false);

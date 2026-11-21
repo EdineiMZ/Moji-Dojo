@@ -119,7 +119,7 @@ export function TrainSession({ mode, extras, series = 'punct' }: TrainSessionPro
           <Bold>{SERIES.find((s) => s.id === series)?.title}</Bold>: {SERIES.find((s) => s.id === series)?.description}
         </AppText>
       ) : mode === 'ai' ? (
-        <AppText color="muted">Treine com as frases que a IA criou. Elas ficam guardadas no aparelho e funcionam sem internet.</AppText>
+        <AppText color="muted">Treine com as frases que a IA criou. Elas ficam guardadas no dispositivo e funcionam sem internet.</AppText>
       ) : weak.size > 0 ? (
         <AppText color="muted">
           {due.length > 0 ? 'Letras para rever agora' : 'Letras em que você mais erra'}: <Bold>{[...weak].join(' ')}</Bold>. Os itens abaixo usam essas letras.

@@ -114,5 +114,8 @@ O app consulta `https://github.com/EdineiMZ/Moji-Dojo/releases/latest/download/l
 
 ## Pendências e limites conhecidos
 
-- **Câmera (ler texto) e reconhecimento de fala** dependem de recursos do Windows (OCR e fala em japonês) e estão descritos no README.
-- Verificado por automação no app compilado: instalação limpa, voz de anime, banco de frases, armazenamento, bandeja, atalhos, desenho com mouse, gravação (com o diálogo de permissão do WebView2). Falta o teste com caneta e tela de toque, e o teste de atualização N → N+1 depende de um release publicado.
+- **Ler texto de imagens (OCR) e reconhecimento de fala** usam `Windows.Media.Ocr` e `Windows.Media.SpeechRecognition` (`winrt.rs`) e precisam do idioma japonês instalado no Windows. Sem ele os comandos devolvem `LANGUAGE_MISSING` e a tela mostra o guia. O pipeline foi verificado com uma imagem em pt-BR (único idioma do PC de desenvolvimento); **o OCR e a fala em japonês em si não foram exercitados** por falta do pacote de idioma.
+- A Web Speech API do WebView2 não funciona (falha com `not-allowed`), por isso a fala não usa o navegador.
+- A câmera (webcam) não é usada: o app lê imagens escolhidas do disco.
+- Verificado por automação no app compilado: instalação limpa e desinstalação mantendo o progresso, voz de anime, banco de frases, armazenamento, bandeja, atalhos, desenho com mouse, toque e caneta (`touch-action: none` no pad), gravação (com o diálogo de permissão do WebView2), OCR e atualização N → N+1 com servidor local e assinatura real.
+- Windows Sandbox: exige ativar o recurso (administrador e reinício); não foi usado. Para testar numa máquina limpa, instale o `.exe` numa conta ou VM sem o app.

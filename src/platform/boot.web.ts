@@ -1,4 +1,5 @@
 import { appInfo } from './appInfo';
+import { loadDesktopVersion } from './desktopVersion';
 import { tauriStorageDeps } from './desktopTauri';
 import { createDesktopStorage, setDesktopStorage } from './desktopStorage';
 import { isDesktop } from './isDesktop';
@@ -9,6 +10,8 @@ import { isDesktop } from './isDesktop';
  */
 export async function bootPlatform(): Promise<void> {
   if (!isDesktop()) return;
+  // A versão do instalador vem primeiro: o snapshot antes de migrar e o aviso de versão nova dependem dela.
+  await loadDesktopVersion();
   try {
     const storage = await createDesktopStorage(tauriStorageDeps(appInfo.version()));
     setDesktopStorage(storage);

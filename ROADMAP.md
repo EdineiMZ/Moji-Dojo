@@ -22,6 +22,7 @@ O Moji Dojo ensina a escrita e leva o aluno até a produção de frases, a escut
 | IA opcional | ✅ | Gemini, Claude e GPT com chave própria, cache, fila offline, 13 recursos |
 | Voz de anime | ✅ | 43 personagens, vozes baixadas pelo app com aceite dos termos de cada um, "Minhas vozes" para escolher e ouvir (2.8.1) |
 | Dados e backup | ✅ | Backup `MDJ1:`, importação do formato antigo, exportação para o Anki |
+| App de Windows | ✅ | Instalador por usuário (Tauri 2), barra lateral, atalhos, voz de anime, atualização automática; OCR e fala em japonês dependem do idioma instalado no Windows. Ver [`docs/desktop.md`](docs/desktop.md) |
 
 ### Princípios
 
@@ -47,6 +48,18 @@ O que ainda precisa ser conferido para confiar no app e no conteúdo.
 ## 3. Próximas versões
 
 Cada bloco abaixo conta como uma "fase" para a regra de versão do `AGENTS.md` (concluída, sobe a versão).
+
+### 2.47: app de Windows
+
+Entregue na 2.47.0: o mesmo app no computador, sem fork (ver [`docs/desktop.md`](docs/desktop.md)).
+
+- ✅ **Instalador NSIS por usuário** (sem administrador, em português), atualizador assinado pelo GitHub Releases, e CI que gera o instalador como rascunho.
+- ✅ **Interface do computador:** barra lateral, Início em duas colunas, hover, atalhos de teclado (F1 mostra todos), área de desenho maior, desenho com mouse, toque e caneta.
+- ✅ **Progresso em arquivo** com cópia de segurança e snapshots, e backup por arquivo `.mojidojo` (ida e volta com o celular).
+- ✅ **Voz de anime (VOICEVOX)** no Windows, banco de frases, lembretes, bandeja e iniciar com o Windows (opcionais), IA com a chave no Gerenciador de Credenciais, trilha do teclado do PC (IME).
+- 🟡 **Ler texto de imagens e reconhecimento de fala em japonês** usam o OCR e a fala do Windows: falta exercitar com o idioma japonês instalado.
+- ⬜ **Assinatura de código** (SmartScreen): hoje o instalador sai sem assinatura; certificado pago para pessoa física no Brasil.
+- ⬜ **Teste com mais de uma tela/DPI e em Windows 10 sem WebView2.**
 
 ### 2.8.x: correções e acabamento
 

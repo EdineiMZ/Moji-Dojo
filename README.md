@@ -102,6 +102,8 @@ O app **atualiza sozinho**: ao abrir (uma vez por dia) ele procura uma versão n
 
 **Teclado japonês no PC.** A aba Teclado → **Teclado do PC** ensina a ligar o IME japonês da Microsoft (Windows + Espaço, Alt + `), digitar em letras (ka → か), converter com Espaço e usar F6 a F10. Só entra ali o que a documentação da Microsoft confirma; o que não foi confirmado aparece na tela.
 
+**Ler texto de imagens e falar.** Em Frases → Câmera, o app lê o texto japonês de uma imagem que você escolher, e em Ouvir → Falar ele confere a sua fala. Os dois usam os recursos do próprio Windows (OCR e reconhecimento de fala) e precisam do **idioma japonês instalado** (Configurações → Hora e idioma → Idioma e região → Adicionar um idioma → Japonês, marcando o reconhecimento óptico de caracteres e o de fala). Sem ele, o app mostra esse passo a passo. O reconhecimento de fala pode usar o serviço online da Microsoft, conforme a opção “Reconhecimento de voz online” do Windows.
+
 **Lembretes.** O Windows só mostra o lembrete com o app rodando. Em Ajustes → Lembretes há duas opções, ambas desligadas por padrão: **abrir junto com o Windows** (já escondido na bandeja) e **ficar na bandeja ao fechar a janela**.
 
 **Privacidade no Windows.** Igual ao celular: os dados ficam só no computador (em `%APPDATA%\com.edi.mojidojo`), sem conta nem análise. A chave da IA, se você cadastrar, fica no **Gerenciador de Credenciais do Windows**. O microfone só é usado para gravar a sua voz; o Windows pede a permissão uma vez.

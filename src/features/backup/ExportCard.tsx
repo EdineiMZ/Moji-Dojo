@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { files } from '@/platform/files';
+import { isDesktop } from '@/platform/isDesktop';
 import { AppText, Bold, Button, Card } from '@/components';
 import { useProgressStore } from '@/store';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
 import { learnedWordIds } from '@/features/vocab/cards';
 import { exportBackup, summarizeProgress } from './backup';
+import { BACKUP_FILE_EXTENSION, backupFileName, encodeBackupFile } from './backupFile';
 import { describeCounts, hasProgress } from './describe';
 
 /**
@@ -42,6 +44,21 @@ export function ExportCard() {
 
   const generate = () => setCode(exportBackup({ srs, lessons, stats, days, history, shadow, challenges, vocab, conj, particles, wordNotes, charNotes, confusions, journey, mastered, myPhrases, typing, reads, attempts }));
 
+  const [fileNote, setFileNote] = useState<string | null>(null);
+  const saveFile = async () => {
+    if (!code) return;
+    setFileNote(null);
+    const outcome = await files.saveTextFile({
+      name: backupFileName(),
+      text: encodeBackupFile(code),
+      mimeType: 'text/plain',
+      title: 'Backup do Moji Dojo',
+      extensions: [BACKUP_FILE_EXTENSION],
+    });
+    if (outcome === 'saved') setFileNote('Arquivo salvo. Leve-o para o outro aparelho e use “Importar backup”.');
+    else if (outcome === 'text-after-error') setFileNote('Não consegui salvar o arquivo aí; o código foi copiado.');
+  };
+
   const share = () => {
     if (!code) return;
     // Fechar a folha de compartilhar sem escolher nada não é erro; qualquer falha deixa o código na tela para copiar.
@@ -70,7 +87,7 @@ export function ExportCard() {
       ) : (
         <>
           <AppText>
-            <Bold>Código gerado.</Bold> Compartilhe ou toque e segure no texto para copiar.
+            <Bold>Código gerado.</Bold> {isDesktop() ? 'Salve em arquivo ou copie o código.' : 'Compartilhe ou toque e segure no texto para copiar.'}
           </AppText>
           <TextInput
             readOnly
@@ -80,7 +97,17 @@ export function ExportCard() {
             accessibilityLabel="Código de backup gerado"
             style={[styles.code, { color: colors.ink, backgroundColor: colors.background, borderColor: colors.field }]}
           />
-          <Button label="Compartilhar código" onPress={share} />
+          {isDesktop() ? (
+            <>
+              <Button label="Salvar como arquivo (.mojidojo)" onPress={() => void saveFile()} />
+              {fileNote ? (
+                <AppText color="muted" accessibilityLiveRegion="polite">
+                  {fileNote}
+                </AppText>
+              ) : null}
+            </>
+          ) : null}
+          <Button label={isDesktop() ? 'Copiar código' : 'Compartilhar código'} variant={isDesktop() ? 'soft' : 'primary'} onPress={share} />
           <Button label="Fechar" variant="ghost" onPress={() => setCode(null)} />
           <AppText variant="caption" color="muted">
             Ele guarda o progresso de agora: gere outro depois de estudar mais. Quem tiver o código vê o seu progresso

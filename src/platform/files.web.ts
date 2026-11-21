@@ -1,3 +1,5 @@
+import { tauriFiles } from './filesTauri';
+import { isDesktop } from './isDesktop';
 import type { FileOutcome, FilesAdapter, TextFileRequest } from './types';
 
 /** O que o adapter precisa do navegador: separado para ser testado com mocks. */
@@ -35,7 +37,7 @@ export function createWebFiles(deps: WebFilesDeps): FilesAdapter {
   };
 }
 
-export const files: FilesAdapter = createWebFiles({
+const browserFiles: FilesAdapter = createWebFiles({
   download: (name, text, mimeType) => {
     const url = URL.createObjectURL(new Blob([text], { type: `${mimeType};charset=utf-8` }));
     const anchor = document.createElement('a');
@@ -47,3 +49,6 @@ export const files: FilesAdapter = createWebFiles({
   share: typeof navigator !== 'undefined' && 'share' in navigator ? (message) => navigator.share({ text: message }) : undefined,
   copy: typeof navigator !== 'undefined' && navigator.clipboard ? (message) => navigator.clipboard.writeText(message) : undefined,
 });
+
+/** No app de Windows usa as janelas do sistema; no navegador, download e área de transferência. */
+export const files: FilesAdapter = isDesktop() ? tauriFiles : browserFiles;

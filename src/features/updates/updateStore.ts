@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { appInfo } from '@/platform/appInfo';
+import { isDesktop } from '@/platform/isDesktop';
 import { useSettingsStore } from '@/store';
 import { checkForUpdate, type ReleaseInfo, type UpdateResult } from './release';
 import { isCheckDue } from './settings';
@@ -24,6 +25,8 @@ export const useUpdateStore = create<UpdateState>(() => ({ release: null, checki
  */
 export async function runUpdateCheck(force = false, now: number = Date.now()): Promise<UpdateResult['status'] | 'skipped'> {
   const settings = useSettingsStore.getState();
+  // No Windows quem atualiza é o atualizador do Tauri (e o aviso de APK não serve para o PC).
+  if (isDesktop()) return 'skipped';
   if (!force && !isCheckDue(settings.updates, now)) return 'skipped';
   if (useUpdateStore.getState().checking) return 'skipped';
   useUpdateStore.setState({ checking: true });

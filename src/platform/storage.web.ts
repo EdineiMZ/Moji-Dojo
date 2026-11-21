@@ -1,3 +1,4 @@
+import { getDesktopStorage } from './desktopStorage';
 import type { SyncKeyValueStorage } from './types';
 
 /** Só o que o armazenamento precisa do `localStorage` (separado para testar sem navegador). */
@@ -50,4 +51,5 @@ const local = (): WebBackend | null => {
   }
 };
 
-export const kvStorage: SyncKeyValueStorage = createWebStorage(local());
+/** No Windows usa o armazenamento em arquivo (carregado pelo `bootPlatform` antes de o app abrir); no navegador, o localStorage. */
+export const kvStorage: SyncKeyValueStorage = createWebStorage(getDesktopStorage()?.backend ?? local());

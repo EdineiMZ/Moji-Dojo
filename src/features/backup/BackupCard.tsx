@@ -3,10 +3,12 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { AppText, Bold, Button, Card, Mascot, useScrollIntoView } from '@/components';
 import type { ProgressSnapshot } from '@/features/progress/types';
 import type { ProgressExtras } from '@/store/progressStore';
+import { files } from '@/platform/files';
 import { useProgressStore } from '@/store';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
 import { learnedWordIds } from '@/features/vocab/cards';
 import { BACKUP_ERROR_MESSAGES, parseBackup, summarizeProgress, type BackupSummary } from './backup';
+import { BACKUP_FILE_EXTENSION, decodeBackupFile } from './backupFile';
 import { describeCounts, hasProgress, ignoredNote } from './describe';
 
 type Stage =
@@ -53,6 +55,29 @@ export function BackupCard() {
     setStage({ kind: 'confirm', snapshot: result.snapshot, summary: result.summary, source: result.source, extras: result.extras });
   };
 
+  /** Windows: abre um arquivo .mojidojo pela janela do sistema e já verifica o código que está dentro. */
+  const openFile = async () => {
+    try {
+      const content = await files.pickTextFile?.([BACKUP_FILE_EXTENSION, 'txt']);
+      if (content === null || content === undefined) return;
+      const code = decodeBackupFile(content);
+      if (code === null) {
+        setError(BACKUP_ERROR_MESSAGES.format);
+        return;
+      }
+      setText(code);
+      const result = parseBackup(code);
+      if (!result.ok) {
+        setError(BACKUP_ERROR_MESSAGES[result.error]);
+        return;
+      }
+      setError(null);
+      setStage({ kind: 'confirm', snapshot: result.snapshot, summary: result.summary, source: result.source, extras: result.extras });
+    } catch {
+      setError('Não consegui abrir esse arquivo.');
+    }
+  };
+
   const confirm = (snapshot: ProgressSnapshot, summary: BackupSummary, extras?: ProgressExtras) => {
     replaceProgress(snapshot, extras);
     setText('');
@@ -95,6 +120,7 @@ export function BackupCard() {
             </View>
           ) : null}
           <Button label="Verificar código" variant="soft" onPress={verify} disabled={text.trim().length === 0} />
+          {files.pickTextFile ? <Button label="Abrir arquivo de backup (.mojidojo)" onPress={() => void openFile()} /> : null}
         </>
       ) : null}
 

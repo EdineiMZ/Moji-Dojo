@@ -1,3 +1,4 @@
+import { isWebPlatform } from '@/theme/desktop';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
@@ -94,18 +95,28 @@ export function ScanView() {
       <Card enterIndex={0}>
         <AppText variant="title">Câmera para ler</AppText>
         <AppText color="muted">
-          Fotografe um texto em japonês (cardápio, placa, aviso). A leitura acontece no seu dispositivo, sem internet. Depois do recorte, toque nas palavras para ver a leitura e o significado.
+          {isWebPlatform
+            ? 'Escolha uma imagem com texto em japonês (captura de tela, foto de cardápio, placa, aviso). A leitura acontece no seu computador, sem internet. Depois, clique nas palavras para ver a leitura e o significado.'
+            : 'Fotografe um texto em japonês (cardápio, placa, aviso). A leitura acontece no seu dispositivo, sem internet. Depois do recorte, toque nas palavras para ver a leitura e o significado.'}
         </AppText>
         <View style={styles.row}>
-          <Button label={busy ? 'Lendo...' : '📷 Fotografar'} style={styles.flex} onPress={() => void read('camera')} disabled={busy} />
-          <Button label="🖼 Da galeria" variant="soft" style={styles.flex} onPress={() => void read('library')} disabled={busy} />
+          {isWebPlatform ? null : <Button label={busy ? 'Lendo...' : '📷 Fotografar'} style={styles.flex} onPress={() => void read('camera')} disabled={busy} />}
+          <Button
+            label={isWebPlatform ? (busy ? 'Lendo...' : '🖼 Escolher uma imagem') : '🖼 Da galeria'}
+            variant={isWebPlatform ? 'primary' : 'soft'}
+            style={styles.flex}
+            onPress={() => void read('library')}
+            disabled={busy}
+          />
         </View>
         <AppText variant="caption" color="muted">
           Dica: use o recorte para deixar só o texto, com boa luz. Textos na vertical e letras muito decoradas podem sair errados.
         </AppText>
         <LearnMore label="Sobre a privacidade do leitor">
           <AppText variant="caption" color="muted">
-            A foto é lida no dispositivo e o app não a envia a ninguém. O leitor é o Google ML Kit, que, segundo o Google, envia dados técnicos de uso (modelo do dispositivo, versão do Android, nome e versão do app, um identificador da instalação e medidas de desempenho). O conteúdo da foto e o texto lido não estão na lista do que o Google diz coletar. Não há como desligar isso no ML Kit. Os detalhes estão em Ajustes → Créditos e licenças.
+            {isWebPlatform
+              ? 'A imagem é lida no computador, pelo reconhecimento de texto do próprio Windows, e o app não a envia a ninguém. Ele precisa do idioma japonês instalado no Windows.'
+              : 'A foto é lida no dispositivo e o app não a envia a ninguém. O leitor é o Google ML Kit, que, segundo o Google, envia dados técnicos de uso (modelo do dispositivo, versão do Android, nome e versão do app, um identificador da instalação e medidas de desempenho). O conteúdo da foto e o texto lido não estão na lista do que o Google diz coletar. Não há como desligar isso no ML Kit. Os detalhes estão em Ajustes → Créditos e licenças.'}
           </AppText>
         </LearnMore>
         {error ? (

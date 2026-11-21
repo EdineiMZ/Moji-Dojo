@@ -1,11 +1,7 @@
-import { requireOptionalNativeModule } from 'expo';
+import { NO_SCANNER_HELP, textScanEngine } from '@/platform/textScanEngine';
 
-interface NativeTextScan {
-  recognize(uri: string): Promise<{ text: string; lines: string[] }>;
-}
-
-/** O leitor de texto só existe no APK gerado com o módulo nativo; no Expo Go, na web e nos testes ele é null. */
-const native = requireOptionalNativeModule<NativeTextScan>('TextScan');
+/** O leitor da plataforma (ML Kit no Android, OCR do Windows no computador); null onde não existe. */
+const native = textScanEngine;
 
 export const scanAvailable: boolean = native !== null;
 
@@ -36,7 +32,7 @@ export interface ScanResult {
 
 /** Lê o texto japonês de uma foto, no próprio dispositivo. Lança um erro com mensagem pronta se não der. */
 export async function recognizeText(uri: string): Promise<ScanResult> {
-  if (!native) throw new Error('Este app foi gerado sem o leitor de texto da câmera.');
+  if (!native) throw new Error(NO_SCANNER_HELP);
   const result = await native.recognize(uri);
   return { lines: cleanLines(result.lines.length > 0 ? result.lines : result.text.split('\n')) };
 }

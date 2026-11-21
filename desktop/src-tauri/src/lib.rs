@@ -1,6 +1,8 @@
 mod secrets;
 mod sentences;
 mod voicevox;
+#[cfg(windows)]
+mod winrt;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -85,6 +87,12 @@ pub fn run() {
         .manage(sentences::SentencesState::default())
         .invoke_handler(tauri::generate_handler![
             set_close_to_tray,
+            #[cfg(windows)]
+            winrt::ocr_recognize,
+            #[cfg(windows)]
+            winrt::ocr_languages_available,
+            #[cfg(windows)]
+            winrt::speech_listen,
             sentences::sentences_query,
             secrets::secret_get,
             secrets::secret_set,

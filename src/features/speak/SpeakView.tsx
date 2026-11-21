@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
+import { speechErrorMessage } from '@/features/speech/useSpokenInput';
+import { ExpoSpeechRecognitionModule, NO_RECOGNITION_HELP, useSpeechRecognitionEvent } from '@/platform/speechRecognition';
 import { AppText, Button, Card, Mascot, PetalRain } from '@/components';
 import { AiSpeechHelp } from '@/features/ai/AiParts';
 import { resultMood } from '@/features/lessons/resultCopy';
@@ -54,13 +55,7 @@ export function SpeakView() {
   useSpeechRecognitionEvent('end', () => setStage((s) => (s === 'listening' ? 'ready' : s)));
   useSpeechRecognitionEvent('error', (event) => {
     setStage('ready');
-    setError(
-      event.error === 'no-speech'
-        ? 'Não ouvi nada. Fale perto do microfone e tente de novo.'
-        : event.error === 'not-allowed'
-          ? 'Sem permissão para o microfone ou para o reconhecimento de fala.'
-          : 'O reconhecimento de fala falhou agora. Confira a internet e tente de novo.',
-    );
+    setError(speechErrorMessage(event.error));
   });
 
   const begin = () => {
@@ -78,7 +73,7 @@ export function SpeakView() {
     setError(null);
     setResult(null);
     if (!ExpoSpeechRecognitionModule.isRecognitionAvailable()) {
-      setError('Este aparelho não tem reconhecimento de fala disponível (precisa do app Google).');
+      setError(NO_RECOGNITION_HELP);
       return;
     }
     const { granted } = await ExpoSpeechRecognitionModule.requestPermissionsAsync();

@@ -13,7 +13,7 @@ const path = require('path') as {
 };
 
 /** O resto do app só chama a interface: estas APIs de plataforma ficam dentro de src/platform. */
-const FORBIDDEN = [/from 'expo-secure-store'/, /Alert\.alert\(/, /Linking\.openURL/, /Share\.share\(/, /from 'expo-sharing'/, /from 'expo-haptics'/, /expo-sqlite\/kv-store/];
+const FORBIDDEN = [/from 'expo-speech-recognition'/, /from 'expo-secure-store'/, /Alert\.alert\(/, /Linking\.openURL/, /Share\.share\(/, /from 'expo-sharing'/, /from 'expo-haptics'/, /expo-sqlite\/kv-store/];
 const ALLOWED = [/src[\\/]platform[\\/]/, /\.test\.tsx?$/];
 
 const root = process.cwd();

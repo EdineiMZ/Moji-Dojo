@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
+import { isWebPlatform } from '@/theme/desktop';
+import { ExpoSpeechRecognitionModule, NO_RECOGNITION_HELP, useSpeechRecognitionEvent } from '@/platform/speechRecognition';
 
 /** A melhor transcrição de uma lista de alternativas: a primeira que não é vazia, sem espaços sobrando e no tamanho máximo. */
 export const pickTranscript = (results: readonly { transcript: string }[], max: number): string => (results.find((r) => r.transcript.trim() !== '')?.transcript.trim() ?? '').slice(0, max);
@@ -8,7 +9,9 @@ export const pickTranscript = (results: readonly { transcript: string }[], max: 
 export function speechErrorMessage(code: string): string {
   if (code === 'no-speech') return 'Não ouvi nada. Fale perto do microfone e tente de novo.';
   if (code === 'not-allowed') return 'Sem permissão para o microfone ou para o reconhecimento de fala.';
-  return 'O reconhecimento de fala falhou agora. Confira a internet e tente de novo.';
+  if (code === 'language-not-supported') return 'O Windows não tem o reconhecimento de fala em japonês. Instale o japonês em Configurações → Hora e idioma → Idioma e região (com o reconhecimento de fala marcado) e reinicie o Moji Dojo.';
+  if (code === 'service-not-allowed') return 'O reconhecimento de fala não está liberado. Ative “Reconhecimento de voz online” em Configurações → Privacidade e segurança → Fala.';
+  return isWebPlatform ? 'O reconhecimento de fala falhou agora. Tente de novo.' : 'O reconhecimento de fala falhou agora. Confira a internet e tente de novo.';
 }
 
 /**
@@ -37,7 +40,7 @@ export function useSpokenInput(onText: (text: string) => void, max: number) {
     }
     setError('');
     if (!ExpoSpeechRecognitionModule.isRecognitionAvailable()) {
-      setError('Este aparelho não tem reconhecimento de fala disponível (precisa do app Google).');
+      setError(NO_RECOGNITION_HELP);
       return;
     }
     const { granted } = await ExpoSpeechRecognitionModule.requestPermissionsAsync();

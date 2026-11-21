@@ -12,6 +12,8 @@ jest.mock('react-native-reanimated', () => ({ ...require('react-native-reanimate
 jest.mock('@/lib/feedback', () => ({ feedbackTap: jest.fn() }));
 jest.mock('@/lib/sfx', () => ({ playSfx: jest.fn(), preloadSfx: jest.fn() }));
 jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn() }));
+// Os atalhos de teclado só existem no computador e precisam da navegação do app: aqui não fazem nada.
+jest.mock('@/hooks/useShortcuts', () => ({ useShortcuts: () => undefined, useGlobalShortcuts: () => undefined }));
 jest.mock('expo-sqlite/kv-store', () => ({ __esModule: true, default: { getItemSync: () => null, setItemSync: jest.fn(), removeItemSync: jest.fn() } }));
 jest.mock('@/features/speech/voiceStore', () => ({ speakJapanese: jest.fn() }));
 // O quadro de desenho usa gestos e SVG: aqui só importa o que a tela decide ao redor dele.

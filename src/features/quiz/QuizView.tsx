@@ -20,7 +20,10 @@ import {
   useMotionEnabled,
   type MascotMood,
 } from '@/components';
+import { ShortcutHint } from '@/components/desktop/ShortcutHint';
+import { QUIZ_HINTS, WRITE_HINTS } from '@/components/desktop/shortcutList';
 import { AiExplain } from '@/features/ai/AiParts';
+import { useShortcuts } from '@/hooks/useShortcuts';
 import { pronunciationText } from '@/features/catalog';
 import { speakJapanese } from '@/features/speech/voiceStore';
 import { guessDrawn, writeVerdict, type WriteAction } from '@/features/writing/assist';
@@ -231,9 +234,32 @@ export function QuizView({ questions, title, onAnswer, onDone, onDrawingChange }
     if (char === current.item.char) return 'right';
     return char === answered.chosen ? 'wrong' : 'dim';
   };
+  const hasOptions = !current.mode && !(isWrite && isStudyItem(current.item));
+  const listen = () => {
+    if (current.mode) return;
+    // Ouvir o som: no ouvido e no desenho sempre; nas escolhas, quando o enunciado mostra o caractere.
+    if (isAudio || isWrite || !toChar) speakJapanese(pronunciationText(current.item), SPEECH_RATES[speed]);
+  };
+  const next = () => {
+    if (!answered) return;
+    // Depois de responder: Enter vai para a próxima, sem esperar o avanço automático.
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+    proceed(quiz);
+  };
 
   return (
     <View style={styles.root}>
+      <QuizShortcuts
+        pick={(index) => {
+          const option = current.options[index];
+          if (hasOptions && !answered && option) pick(option.char);
+        }}
+        listen={listen}
+        next={next}
+      />
       <View style={styles.top}>
         <View style={styles.flex}>
           <AppText variant="caption" color="muted">
@@ -343,10 +369,21 @@ export function QuizView({ questions, title, onAnswer, onDone, onDrawingChange }
       ) : null}
 
       {answered && (!answered.correct || isWrite || isAudio) ? <Button label="Continuar" onPress={() => proceed(quiz)} /> : null}
+      {!current.mode ? <ShortcutHint items={isWrite ? WRITE_HINTS : QUIZ_HINTS} /> : null}
     </View>
   );
 }
 
+
+/** Atalhos do teclado do quiz (computador): 1 a 4 escolhem, Espaço ouve, Enter continua. Não desenha nada. */
+function QuizShortcuts({ pick, listen, next }: { pick: (index: number) => void; listen: () => void; next: () => void }) {
+  useShortcuts([
+    ...[0, 1, 2, 3].map((i) => ({ keys: String(i + 1), handler: () => pick(i) })),
+    { keys: ' ', handler: listen },
+    { keys: 'enter', handler: next },
+  ]);
+  return null;
+}
 
 /** Ajuda de uma palavra: ouvir como se fala e, se quiser, ver o romaji antes de responder. */
 function WordHelp({ reading, romaji, rate }: { reading: string; romaji: string | undefined; rate: number }) {

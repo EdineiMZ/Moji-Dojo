@@ -3,6 +3,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText, Bold, Button, Card, StrokeAnimation, useMotionEnabled } from '@/components';
 import { pronunciationText, type StudyItem } from '@/features/catalog';
 import { formatReadings } from '@/features/lessons/knowText';
+import { useShortcuts } from '@/hooks/useShortcuts';
 import { speakJapanese } from '@/features/speech/voiceStore';
 import type { Point } from '@/features/strokes/svgPath';
 import { assistFor, HINT_REVEAL_MS, hintModel, hintStroke, type WriteAction } from '@/features/writing/assist';
@@ -13,8 +14,10 @@ import { useProgressStore } from '@/store';
 import { scoreWriting, writePassScore, type WritingScore } from '@/features/writing/score';
 import { ScoreResult } from '@/features/writing/ScoreResult';
 import { spacing, useTheme } from '@/theme';
+import { isWebPlatform } from '@/theme/desktop';
 
-const MAX_PAD = 300;
+/** Lado máximo da área de desenho: maior no computador (mouse e caneta pedem mais espaço). */
+const MAX_PAD = isWebPlatform ? 440 : 300;
 /** O quadro tem 1,5px de borda; a animação da dica é posta por cima do conteúdo, alinhada ao desenho. */
 const PAD_BORDER = 1.5;
 /** Transparência do caractere de fundo no traçado guiado. */
@@ -104,6 +107,14 @@ export function WriteQuestion({ item, result, onAction, onDrawingChange }: Write
   };
 
   const gaveUp = result?.kind === 'gaveUp';
+  const tracing = gaveUp && phase === 'trace';
+  // Atalhos do teclado (computador): Enter confere, Ctrl+Z desfaz o último traço, Ctrl+Backspace limpa.
+  useShortcuts([
+    { keys: 'enter', disabled: locked || hint === 'playing', handler: check },
+    { keys: 'z', ctrl: true, disabled: tracing ? traced.length === 0 : locked || strokes.length <= base || hint === 'playing', handler: () => (tracing ? setTraced((prev) => prev.slice(0, -1)) : setStrokes((prev) => prev.slice(0, -1))) },
+    { keys: 'backspace', ctrl: true, disabled: tracing ? traced.length === 0 : locked || strokes.length <= base || hint === 'playing', handler: () => (tracing ? setTraced([]) : setStrokes((prev) => prev.slice(0, base))) },
+  ]);
+
   const failedDrawing = result?.kind === 'scored' && !result.correct;
 
   return (

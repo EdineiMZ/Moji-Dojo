@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { Alert, type AlertButton } from 'react-native';
 import { useNavigation } from 'expo-router';
+import { showAlert, type DialogButton } from '@/platform/dialogs';
 
 interface ExitEvent<Action> {
   preventDefault: () => void;
@@ -10,8 +10,8 @@ interface ExitEvent<Action> {
 interface ExitGuardOptions<Action> {
   title: string;
   message: string;
-  /** Mostra o diálogo (em produção, Alert.alert). */
-  alert: (title: string, message: string, buttons: AlertButton[]) => void;
+  /** Mostra o diálogo (em produção, showAlert: o Alert no celular e o modal do app no computador). */
+  alert: (title: string, message: string, buttons: DialogButton[]) => void;
   /** Deixa a navegação que foi interrompida seguir em frente. */
   dispatch: (action: Action) => void;
 }
@@ -38,7 +38,7 @@ export function useConfirmExit(active: boolean, title: string, message: string):
     const guard = makeExitGuard<Parameters<typeof navigation.dispatch>[0]>({
       title,
       message,
-      alert: (t, m, buttons) => Alert.alert(t, m, buttons),
+      alert: (t, m, buttons) => showAlert(t, m, buttons),
       dispatch: (action) => navigation.dispatch(action),
     });
     return navigation.addListener('beforeRemove', guard);

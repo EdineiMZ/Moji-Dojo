@@ -8,6 +8,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DesktopShell } from '@/components/desktop/DesktopShell';
+import { DialogHost } from '@/components/desktop/DialogHost';
 import { ErrorScreen } from '@/components/ErrorScreen';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { StudyTimer } from '@/features/profile/useStudyTimer';
@@ -73,6 +74,7 @@ function ThemedStack() {
         <Stack.Screen name="settings/index" />
         <Stack.Screen name="settings/[area]" />
         <Stack.Screen name="credits" />
+        <Stack.Screen name="shortcuts" />
         <Stack.Screen name="mochi" />
         <Stack.Screen name="rescue" />
       </Stack>
@@ -110,6 +112,7 @@ export default function RootLayout() {
             </DesktopShell>
             <ToastHost />
             <ChestHost />
+            <DialogHost />
             <LoadingGate />
           </StudyTimer>
         </ThemeProvider>

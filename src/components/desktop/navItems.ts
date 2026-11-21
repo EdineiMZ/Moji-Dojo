@@ -1,6 +1,6 @@
 /** Destinos da barra lateral (as mesmas abas do celular, mais Mochi e Ajustes). */
 export interface NavItem {
-  href: '/' | '/trail' | '/listen' | '/phrases' | '/keyboard' | '/mochi' | '/settings';
+  href: '/' | '/trail' | '/listen' | '/phrases' | '/keyboard' | '/mochi' | '/settings' | '/shortcuts';
   title: string;
   glyph: string;
   /** Atalho de teclado (Ctrl+número), mostrado ao lado. */
@@ -18,6 +18,7 @@ export const MAIN_NAV: readonly NavItem[] = [
 export const EXTRA_NAV: readonly NavItem[] = [
   { href: '/mochi', title: 'Mochi', glyph: '猫' },
   { href: '/settings', title: 'Ajustes', glyph: '設', shortcut: 'Ctrl+,' },
+  { href: '/shortcuts', title: 'Atalhos', glyph: '鍵', shortcut: 'F1' },
 ];
 
 /** O destino está ativo para este caminho? A Início ('/') só vale para ela mesma. */

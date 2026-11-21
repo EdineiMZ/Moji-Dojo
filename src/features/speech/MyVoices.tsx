@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { Alert, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
+import { showAlert } from '@/platform/dialogs';
 import { AppText, Bold, Button, ChipRow, LearnMore, PressableScale } from '@/components';
 import { useSettingsStore } from '@/store';
 import { fonts, fontSizes, radii, spacing, useTheme } from '@/theme';
@@ -232,7 +233,7 @@ export function MyVoices() {
         variant="ghost"
         disabled={busy}
         onPress={() =>
-          Alert.alert('Apagar todas as vozes?', `As ${installed.length} ${installed.length === 1 ? 'voz sai' : 'vozes saem'} do aparelho e liberam ${formatSize(installedBytes(installed))}. Dá para baixar de novo quando quiser.`, [
+          showAlert('Apagar todas as vozes?', `As ${installed.length} ${installed.length === 1 ? 'voz sai' : 'vozes saem'} do aparelho e liberam ${formatSize(installedBytes(installed))}. Dá para baixar de novo quando quiser.`, [
             { text: 'Manter', style: 'cancel' },
             { text: 'Apagar tudo', style: 'destructive', onPress: () => void removeAll() },
           ])

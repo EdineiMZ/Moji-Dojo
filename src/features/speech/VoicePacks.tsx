@@ -1,5 +1,6 @@
 import { memo, useState } from 'react';
-import { Alert, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
+import { showAlert } from '@/platform/dialogs';
 import { openLink } from '@/platform/links';
 import { AppText, Bold, Button, ProgressBar } from '@/components';
 import { useSettingsStore } from '@/store';
@@ -117,7 +118,7 @@ const PackRow = memo(function PackRow({ pack }: { pack: VoicePack }) {
   const count = pack.voices.length;
 
   const confirmRemove = () =>
-    Alert.alert('Apagar esta voz?', `${names} sai do aparelho (${formatSize(pack.bytes)}). Dá para baixar de novo quando quiser.`, [
+    showAlert('Apagar esta voz?', `${names} sai do aparelho (${formatSize(pack.bytes)}). Dá para baixar de novo quando quiser.`, [
       { text: 'Manter', style: 'cancel' },
       { text: 'Apagar', style: 'destructive', onPress: () => void removePack(pack.file) },
     ]);
@@ -137,7 +138,7 @@ const PackRow = memo(function PackRow({ pack }: { pack: VoicePack }) {
     if (have > 0) {
       // Continuar um download que a pessoa já aceitou: não pede o aceite de novo, só confirma se for dados móveis.
       if (!warning) return void downloadPack(pack.file, true);
-      return Alert.alert('Continuar o download?', warning, [
+      return showAlert('Continuar o download?', warning, [
         { text: 'Agora não', style: 'cancel' },
         { text: 'Continuar', onPress: () => void downloadPack(pack.file, true) },
       ]);

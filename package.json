@@ -86,6 +86,7 @@
     "version:sync": "node scripts/version.mjs sync",
     "lint": "expo lint",
     "voicevox:libs": "node scripts/voicevox/setup.mjs libs",
+    "voicevox:windows": "node scripts/voicevox/setup-windows.mjs",
     "voicevox:setup": "node scripts/voicevox/setup.mjs all",
     "voicevox:catalog": "node scripts/voicevox/catalog.mjs",
     "screenshots": "node scripts/screenshots/capture.mjs"

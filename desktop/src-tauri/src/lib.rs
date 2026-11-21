@@ -1,3 +1,5 @@
+mod voicevox;
+
 use tauri::Manager;
 
 /// Traz a janela principal para a frente (usado quando a pessoa abre o app uma segunda vez).
@@ -23,6 +25,20 @@ pub fn run() {
     }
 
     builder
+        .manage(voicevox::VoicevoxState::default())
+        .invoke_handler(tauri::generate_handler![
+            voicevox::vv_is_installed,
+            voicevox::vv_models_path,
+            voicevox::vv_installed_models,
+            voicevox::vv_partial_bytes,
+            voicevox::vv_cancel_download,
+            voicevox::vv_download_model,
+            voicevox::vv_commit_model,
+            voicevox::vv_remove_model,
+            voicevox::vv_prepare,
+            voicevox::vv_synthesize,
+            voicevox::vv_clear_cache,
+        ])
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())

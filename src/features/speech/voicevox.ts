@@ -1,41 +1,15 @@
-import { requireOptionalNativeModule } from 'expo';
 import { create } from 'zustand';
+import { availableDiskSpace } from '@/platform/disk';
+import { voicevoxEngine } from '@/platform/voicevoxEngine';
+import type { VoicevoxSpeaker } from '@/platform/voicevoxTypes';
 import { useSettingsStore } from '@/store';
 import { DEFAULT_VOICEVOX_STYLE } from '@/store/settingsStore';
 import { packByFile, packUrl, requiredFreeBytes } from './voicevoxPacks';
 
-/** Um estilo de voz (tom) de um personagem do VOICEVOX. */
-export interface VoicevoxStyle {
-  id: number;
-  name: string;
-}
+export type { VoicevoxSpeaker, VoicevoxStyle } from '@/platform/voicevoxTypes';
 
-export interface VoicevoxSpeaker {
-  name: string;
-  styles: readonly VoicevoxStyle[];
-}
-
-interface NativeVoicevox {
-  /** O motor (dicionário) está dentro do app? */
-  isInstalled(): Promise<boolean>;
-  modelsPath(): Promise<string>;
-  installedModels(): Promise<string[]>;
-  commitModel(name: string, expectedBytes: number): Promise<string[]>;
-  /** Baixa para "<nome>.part" (continuando de onde parou) e confere o SHA-256; lança erro com `code` ("CANCELLED", "NETWORK", "BAD_HASH"...). */
-  downloadModel(name: string, url: string, expectedBytes: number, sha256: string): Promise<void>;
-  cancelDownload(): void;
-  /** Bytes já baixados de cada voz interrompida. */
-  partialBytes(): Record<string, number>;
-  networkType(): 'wifi' | 'cellular' | 'none';
-  addListener(event: 'onDownloadProgress', listener: (e: { file: string; bytes: number }) => void): { remove: () => void };
-  removeModel(name: string): Promise<string[]>;
-  prepare(): Promise<VoicevoxSpeaker[]>;
-  synthesize(text: string, styleId: number, speed: number, pitch: number, intonation: number): Promise<string>;
-  clearCache(): Promise<void>;
-}
-
-/** O módulo nativo só existe no APK gerado com o VOICEVOX; no Expo Go, na web e nos testes ele é null. */
-const native = requireOptionalNativeModule<NativeVoicevox>('Voicevox');
+/** O motor da plataforma (módulo nativo no Android, Rust no Windows); null no Expo Go, no navegador e nos testes. */
+const native = voicevoxEngine;
 
 /** `missing`: o APK não tem o motor. `novoices`: o motor está lá, mas nenhuma voz foi baixada ainda. */
 /** A rede no momento do toque em "Baixar": só importa saber se é grátis (Wi-Fi) ou com franquia. */
@@ -167,9 +141,7 @@ export const useVoicevoxStore = create<VoicevoxState>((set, get) => {
         set({ download: { file, progress: fraction } });
       });
       try {
-        // Carregado só aqui: o módulo de arquivos não precisa existir nos testes nem no Expo Go sem o VOICEVOX.
-        const { Paths } = await import('expo-file-system');
-        if (Paths.availableDiskSpace < requiredFreeBytes(pack) - have) {
+        if (availableDiskSpace() < requiredFreeBytes(pack) - have) {
           throw new Error('Falta espaço livre no aparelho para baixar esta voz.');
         }
         try {

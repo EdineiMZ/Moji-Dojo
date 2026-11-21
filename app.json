@@ -99,7 +99,13 @@
     ],
     "scheme": "mojidojo",
     "platforms": [
-      "android"
-    ]
+      "android",
+      "web"
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    }
   }
 }

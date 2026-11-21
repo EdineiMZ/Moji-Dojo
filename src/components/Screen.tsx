@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { spacing, useTheme } from '@/theme';
-import { CONTENT_MAX_WIDTH, isWebPlatform } from '@/theme/desktop';
+import { CONTENT_MAX_WIDTH, CONTENT_MAX_WIDTH_WIDE, isWebPlatform } from '@/theme/desktop';
 import { ScrollIntoViewContext, type ScrollTarget } from './ScrollContext';
 
 interface ScreenProps {
@@ -14,10 +14,12 @@ interface ScreenProps {
   /** Trava a rolagem (ex.: enquanto o dedo desenha). */
   scrollEnabled?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
+  /** No computador, deixa o conteúdo mais largo (telas em duas colunas). */
+  wide?: boolean;
 }
 
 /** Fundo em degradê pastel + áreas seguras + margens padrão. */
-export function Screen({ children, scroll = true, scrollEnabled = true, contentStyle }: ScreenProps) {
+export function Screen({ children, scroll = true, scrollEnabled = true, contentStyle, wide = false }: ScreenProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const keyboardHeight = useKeyboardHeight();
@@ -57,12 +59,12 @@ export function Screen({ children, scroll = true, scrollEnabled = true, contentS
           keyboardShouldPersistTaps="handled"
         >
           {/* O conteúdo fica numa View própria: é em relação a ela que medimos onde está o campo focado. */}
-          <View ref={contentRef} collapsable={false} style={[styles.content, isWebPlatform && styles.centered, padding, contentStyle]}>
+          <View ref={contentRef} collapsable={false} style={[styles.content, isWebPlatform && styles.centered, isWebPlatform && wide && styles.wide, padding, contentStyle]}>
             <ScrollIntoViewContext.Provider value={scrollIntoView}>{children}</ScrollIntoViewContext.Provider>
           </View>
         </ScrollView>
       ) : (
-        <View style={[styles.fill, styles.content, isWebPlatform && styles.centered, padding, contentStyle]}>{children}</View>
+        <View style={[styles.fill, styles.content, isWebPlatform && styles.centered, isWebPlatform && wide && styles.wide, padding, contentStyle]}>{children}</View>
       )}
     </LinearGradient>
   );
@@ -73,4 +75,5 @@ const styles = StyleSheet.create({
   content: { gap: spacing.lg },
   // No computador o conteúdo ocupa uma coluna de leitura no centro, em vez de esticar pela janela inteira.
   centered: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
+  wide: { maxWidth: CONTENT_MAX_WIDTH_WIDE },
 });

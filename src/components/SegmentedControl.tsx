@@ -34,7 +34,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
   const indicator = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
   return (
-    <View style={[styles.track, { backgroundColor: colors.surface, borderColor: colors.field }]}>
+    // Largura mínima por opção: num pai que centraliza (a etapa de escrever) o controle encolhia e cortava os rótulos.
+    <View style={[styles.track, { backgroundColor: colors.surface, borderColor: colors.field, minWidth: Math.min(options.length * 104, 340) }]}>
       <View style={styles.row} onLayout={(e: LayoutChangeEvent) => setRowWidth(e.nativeEvent.layout.width)}>
         {rowWidth > 0 ? (
           <Animated.View

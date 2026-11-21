@@ -4,6 +4,10 @@ import { Platform, useWindowDimensions, type ViewStyle } from 'react-native';
 export const SIDEBAR_MIN_WIDTH = 900;
 /** Largura máxima confortável de leitura do conteúdo no computador. */
 export const CONTENT_MAX_WIDTH = 880;
+/** Largura máxima do conteúdo das telas em duas colunas (Início). */
+export const CONTENT_MAX_WIDTH_WIDE = 1120;
+/** Largura da janela (com a barra lateral) a partir da qual as telas largas usam duas colunas. */
+export const COLUMNS_MIN_WIDTH = 1260;
 /** Largura da barra lateral. */
 export const SIDEBAR_WIDTH = 248;
 

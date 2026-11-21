@@ -9,6 +9,7 @@ import {
   useAudioRecorderState,
 } from 'expo-audio';
 import { AppText, Button } from '@/components';
+import { hasMicrophone, MIC_PERMISSION_HELP, NO_MIC_HELP } from '@/platform/microphone';
 import { speakJapanese } from '@/features/speech/voiceStore';
 import { useProgressStore, useSettingsStore } from '@/store';
 import { SPEECH_RATES } from '@/store/settingsStore';
@@ -64,9 +65,13 @@ export function ShadowRecorder({ say }: ShadowRecorderProps) {
   const start = async () => {
     setError(null);
     try {
+      if (!(await hasMicrophone())) {
+        setError(NO_MIC_HELP);
+        return;
+      }
       const { granted } = await AudioModule.requestRecordingPermissionsAsync();
       if (!granted) {
-        setError('Sem permissão do microfone. Libere nas configurações do dispositivo para gravar.');
+        setError(MIC_PERMISSION_HELP);
         return;
       }
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });

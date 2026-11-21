@@ -32,3 +32,25 @@ jobs:
       - name: Dependências do Expo
         run: npx expo-doctor
         continue-on-error: true
+
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Preparar recursos do instalador
+        run: npm run desktop:prepare
+      - name: Testes do Rust
+        working-directory: desktop/src-tauri
+        run: cargo test --lib
+      - name: Export web (o que o app de Windows empacota)
+        run: npm run build:web

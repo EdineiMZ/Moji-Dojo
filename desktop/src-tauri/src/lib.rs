@@ -73,6 +73,8 @@ pub fn run() {
         }));
         // Lembra posição e tamanho da janela entre aberturas.
         builder = builder.plugin(tauri_plugin_window_state::Builder::default().build());
+        // Atualização automática pelo GitHub Releases (instalador assinado; a pessoa confirma antes de baixar).
+        builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
         // Iniciar com o Windows (opt-in): abre já escondido na bandeja.
         builder = builder.plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, Some(vec!["--minimized"])));
     }

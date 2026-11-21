@@ -17,7 +17,8 @@
         "minWidth": 480,
         "minHeight": 640,
         "center": true,
-        "resizable": true
+        "resizable": true,
+        "useHttpsScheme": true
       }
     ],
     "security": {
@@ -31,7 +32,7 @@
         "img-src": "'self' data: blob:",
         "font-src": "'self' data:",
         "media-src": "'self' blob: data:",
-        "connect-src": "'self' ipc: http://ipc.localhost data: blob:"
+        "connect-src": "'self' ipc: http://ipc.localhost https://ipc.localhost data: blob:"
       }
     }
   },
@@ -72,6 +73,18 @@
     "resources": {
       "resources/voicevox/": "voicevox/",
       "resources/sentences.db": "sentences.db"
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgzOUE5QkZCNkU4N0Y0NjcKUldSbjlJZHUrNXVhZ3drNHYwWXp5dWVWdVdGZEVBcHhMV0trdldYcUg0Z2ZnYW9hbmo0QVR3WDEK",
+      "endpoints": [
+        "https://github.com/EdineiMZ/Moji-Dojo/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }

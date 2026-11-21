@@ -3,7 +3,8 @@ import { AppText, Button, Card } from '@/components';
 import { useSettingsStore } from '@/store';
 import { spacing, useTheme } from '@/theme';
 import { openLink } from '@/platform/links';
-import { installedVersion, runUpdateCheck, useUpdateStore } from './updateStore';
+import { desktopUpdater } from '@/platform/updater';
+import { installDesktopUpdate, installedVersion, runUpdateCheck, useUpdateStore } from './updateStore';
 
 const MESSAGES = {
   current: 'Você está com a versão mais recente.',
@@ -19,6 +20,9 @@ export function UpdateCard() {
   const checking = useUpdateStore((s) => s.checking);
   const last = useUpdateStore((s) => s.last);
   const release = useUpdateStore((s) => s.release);
+  const installing = useUpdateStore((s) => s.installing);
+  const progress = useUpdateStore((s) => s.progress);
+  const installError = useUpdateStore((s) => s.installError);
 
   const status = release ? `Há uma versão nova: ${release.version}.` : last && last !== 'newer' ? MESSAGES[last] : null;
 
@@ -30,7 +34,7 @@ export function UpdateCard() {
         <View style={styles.flex}>
           <AppText>Procurar versão nova sozinho</AppText>
           <AppText variant="caption" color="muted">
-            Uma vez por dia, ao abrir o app, ele pergunta ao GitHub se saiu uma versão nova. A consulta é anônima: não envia nada seu. Você escolhe quando instalar.
+            Uma vez por dia, ao abrir o app, ele pergunta ao GitHub se saiu uma versão nova. A consulta é anônima: não envia nada seu. Você escolhe quando instalar (e sem internet nada trava).
           </AppText>
         </View>
         <Switch
@@ -45,7 +49,16 @@ export function UpdateCard() {
       {status ? <AppText>{status}</AppText> : null}
       {release ? (
         <View style={{ gap: spacing.sm }}>
-          <Button label="Baixar atualização" onPress={() => openLink(release.apkUrl ?? release.pageUrl)} />
+          {installError ? <AppText color="bad">{installError}</AppText> : null}
+          {desktopUpdater ? (
+            <Button
+              label={installing ? (progress === null ? 'Baixando…' : `Baixando… ${Math.round(progress * 100)}%`) : 'Baixar e instalar agora'}
+              disabled={installing}
+              onPress={() => void installDesktopUpdate()}
+            />
+          ) : (
+            <Button label="Baixar atualização" onPress={() => openLink(release.apkUrl ?? release.pageUrl)} />
+          )}
           <Button label="Ver novidades" variant="ghost" onPress={() => openLink(release.pageUrl)} />
         </View>
       ) : null}

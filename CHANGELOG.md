@@ -2,6 +2,27 @@
 
 Cada versão do app tem uma entrada aqui. A política de versões (quando aumentar MAIOR, MENOR ou CORREÇÃO) está em `scripts/versioning.cjs`, e um teste falha se a versão, o `versionCode` e este arquivo divergirem. Para uma versão nova: `npm run version:bump -- <patch|minor|major>`.
 
+## [2.47.0] - 2026-11-21
+
+Primeira versão para Windows. O mesmo app, sem fork: o código é um só e o celular segue como antes (a camada `src/platform` isola o que muda de plataforma).
+
+- **App de Windows (Tauri 2):** instalador NSIS por usuário (sem administrador, em português, atalho no Menu Iniciar e opcional na área de trabalho, ~32 MB), uma instância por vez, posição e tamanho da janela lembrados. O WebView2 vai por `embedBootstrapper` (~1,8 MB). O instalador sai **sem assinatura de código**: o Windows mostra o aviso do SmartScreen (o README explica como prosseguir).
+- **Atualização automática:** o atualizador oficial do Tauri consulta o GitHub Releases ao abrir (uma vez por dia), **pergunta antes de baixar e instalar** e nunca trava offline. O instalador é assinado; o par de chaves foi gerado fora do repositório. O aviso de APK do celular continua como era (filtra o arquivo por `.apk`).
+- **Interface do computador:** barra lateral (Início, Trilha, Ouvir, Frases, Teclado, Mochi, Ajustes, Atalhos) em janela larga e abas de baixo em janela estreita; Início em duas colunas; conteúdo numa coluna de leitura; hover e cursor de mãozinha; área de desenho de até 440 px, com mouse, toque e caneta.
+- **Atalhos de teclado:** `Ctrl+1…5`, `Ctrl+,`, `F1` (tela de ajuda), `Esc`/`Alt+←` voltam; nos exercícios `1…4`, `Espaço`, `Enter`; no desenho `Enter`, `Ctrl+Z`, `Ctrl+Backspace`. Dicas discretas no rodapé dos exercícios.
+- **Progresso em arquivo:** carregado para a memória antes de o app abrir, gravado 300 ms depois de cada mudança, com cópia `.bak`, snapshots por versão e por dia e recuperação se o arquivo estragar. **Backup por arquivo `.mojidojo`** pelas janelas do Windows; teste de ida e volta MDJ1 e NDJ1 entre celular e PC.
+- **Voz de anime (VOICEVOX) no Windows:** motor em Rust (VOICEVOX CORE 0.17.1, ONNX Runtime e dicionário dentro do instalador); as vozes `.vvm` continuam sendo baixadas pela pessoa, com aceite dos termos de cada personagem, retomada e conferência do SHA-256.
+- **Voz do Windows:** detecção com limite de tempo (a lista do sistema carrega devagar), guia de instalação do japonês e botão que abre as configurações de fala.
+- **Banco de frases, lembretes e bandeja:** "Explorar frases" com o mesmo banco do celular, aberto só para leitura; lembretes por notificação nativa do Windows (com o app rodando) e, desligadas por padrão, as opções de iniciar com o Windows e ficar na bandeja ao fechar.
+- **IA no Windows:** a chave fica no Gerenciador de Credenciais (nunca em arquivo nem no backup) e as chamadas saem pelo plugin HTTP do Tauri.
+- **Teclado do PC:** trilha do IME japonês da Microsoft com só o que a documentação confirma; o que não foi confirmado aparece na tela.
+- **Ler texto de imagens e fala:** usam o OCR e o reconhecimento de fala do Windows e precisam do idioma japonês instalado; sem ele, o app mostra o passo a passo. O pipeline foi testado com pt-BR; o japonês em si ainda não foi exercitado.
+- **Textos:** "dispositivo" no lugar de "celular" e "clique" no lugar de "toque" no computador.
+- **Segurança:** permissões do Tauri só do necessário, sem plugin de shell, CSP restritiva, nenhum segredo no código ou no instalador; consultas ao banco de frases só `SELECT`.
+- **Créditos:** 352 bibliotecas Rust listadas, com o texto das licenças dentro do instalador; a tela de créditos do Windows cita o OCR e a fala do sistema.
+- **CI:** o workflow `release-desktop.yml` gera o instalador assinado ao criar a tag `v*` e o publica como **rascunho**; o `ci.yml` ganhou um job do Windows.
+- **Testes:** adaptadores com mocks (armazenamento com disco falso, arquivos, diálogos, voz, atualizador, lembretes), atalhos, backup de ida e volta, Rust (voz, banco de frases, chaves). Verificado no app compilado: instalação limpa e desinstalação mantendo o progresso, voz de anime, atualização N → N+1 com servidor local e assinatura real, desenho com mouse, toque e caneta, gravação e OCR.
+
 ## [2.46.0] - 2026-11-14
 
 Primeira versão publicada no GitHub como código aberto, e o app passa a avisar quando sai uma versão nova.

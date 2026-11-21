@@ -1,6 +1,6 @@
 [package]
 name = "moji-dojo"
-version = "2.46.0"
+version = "2.47.0"
 description = "Moji Dojo: aprenda a escrever e ler japonês, com revisão espaçada e sem internet."
 authors = ["EdineiMZ"]
 license = "MIT"

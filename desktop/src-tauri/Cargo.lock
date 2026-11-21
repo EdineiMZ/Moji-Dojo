@@ -2505,7 +2505,7 @@ dependencies = [
 
 [[package]]
 name = "moji-dojo"
-version = "2.46.0"
+version = "2.47.0"
 dependencies = [
  "futures-util",
  "keyring",

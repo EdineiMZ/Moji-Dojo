@@ -1,3 +1,4 @@
+import { isWebPlatform } from '@/theme/desktop';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { AppText, Bold, Button, Card, ChipRow, Mascot, ProgressBar } from '@/components';
@@ -55,7 +56,7 @@ export function OnboardingView({ onFinish }: { onFinish: () => void }) {
     const granted = await requestPermission().catch(() => false);
     if (!granted) {
       patch({ reminder: 'off' });
-      setNotice('Sem permissão, o Android não deixa o app avisar. Você pode liberar depois, em Ajustes → Lembretes.');
+      setNotice(`Sem permissão, ${isWebPlatform ? 'o Windows' : 'o Android'} não deixa o app avisar. Você pode liberar depois, em Ajustes → Lembretes.`);
       return;
     }
     patch({ reminder: value });

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText, Button, Card, ChipRow, PressableScale } from '@/components';
+import { isWebPlatform } from '@/theme/desktop';
 import { useSettingsStore } from '@/store';
 import { fonts, radii, spacing, useTheme } from '@/theme';
 import { exampleMessages, presetOf, PRESETS, TIME_CHOICES, timeChoiceOf, type ReminderPreset } from './presets';
@@ -47,7 +48,11 @@ export function RemindersCard() {
     const granted = await requestPermission();
     setPermission(granted ? 'granted' : await permissionState());
     if (!granted) {
-      setMessage('Sem permissão, o Android não deixa o app avisar. Libere as notificações do Moji Dojo nos ajustes do dispositivo.');
+      setMessage(
+        isWebPlatform
+          ? 'Sem permissão, o Windows não deixa o app avisar. Libere as notificações do Moji Dojo em Configurações → Sistema → Notificações.'
+          : 'Sem permissão, o Android não deixa o app avisar. Libere as notificações do Moji Dojo nos ajustes do dispositivo.',
+      );
       setReminders({ enabled: false, asked: true });
       return;
     }
@@ -88,7 +93,11 @@ export function RemindersCard() {
         </AppText>
       ) : null}
       {permission === 'denied' ? (
-        <AppText color="bad">As notificações estão bloqueadas para o app. Libere nos ajustes do dispositivo (Apps → Moji Dojo → Notificações).</AppText>
+        <AppText color="bad">
+          {isWebPlatform
+            ? 'As notificações estão bloqueadas para o app. Libere em Configurações do Windows → Sistema → Notificações → Moji Dojo.'
+            : 'As notificações estão bloqueadas para o app. Libere nos ajustes do dispositivo (Apps → Moji Dojo → Notificações).'}
+        </AppText>
       ) : null}
 
       {reminders.enabled ? (
@@ -185,8 +194,10 @@ export function RemindersCard() {
         </AppText>
       ) : null}
       <AppText variant="caption" color="muted">
-        Quem passa dias sem abrir o app recebe menos avisos, e nunca mensagens de cobrança. Se os lembretes não chegarem, alguns dispositivos
-        (Xiaomi, Samsung, Huawei) cortam alarmes em segundo plano: tire o Moji Dojo da economia de bateria.
+        Quem passa dias sem abrir o app recebe menos avisos, e nunca mensagens de cobrança.{' '}
+        {isWebPlatform
+          ? 'Se os lembretes não chegarem, confira se o Windows não está no modo “Não incomodar” ou em “Assistente de foco”.'
+          : 'Se os lembretes não chegarem, alguns dispositivos (Xiaomi, Samsung, Huawei) cortam alarmes em segundo plano: tire o Moji Dojo da economia de bateria.'}
       </AppText>
     </Card>
   );

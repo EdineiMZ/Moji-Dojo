@@ -1,3 +1,4 @@
+import { SECRET_STORE_LABEL } from '@/platform/secrets';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Switch, TextInput, View } from 'react-native';
 import { openLink } from '@/platform/links';
@@ -174,7 +175,7 @@ export function AiSettingsCard() {
             ) : null}
           </View>
           <AppText variant="caption" color="muted">
-            A chave fica no armazenamento seguro do Android, só neste dispositivo. Ela <Bold>não entra no backup</Bold> nem é enviada a ninguém além de {isCustom ? 'do servidor que você informou' : info.label.split(' ')[0]}.
+            A chave fica no {SECRET_STORE_LABEL}, só neste dispositivo. Ela <Bold>não entra no backup</Bold> nem é enviada a ninguém além de {isCustom ? 'do servidor que você informou' : info.label.split(' ')[0]}.
           </AppText>
           {isCustom ? null : (
             <AppText variant="caption" color="primary" accessibilityRole="link" onPress={() => openLink(info.keyUrl)} style={styles.link}>

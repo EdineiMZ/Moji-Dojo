@@ -1,5 +1,5 @@
-import * as SecureStore from 'expo-secure-store';
 import { create } from 'zustand';
+import { secrets } from '@/platform/secrets';
 import { PROVIDER_IDS, type AiProvider } from './providers';
 
 const storageName = (provider: AiProvider): string => `moji_ai_key_${provider}`;
@@ -7,7 +7,7 @@ const storageName = (provider: AiProvider): string => `moji_ai_key_${provider}`;
 /** Lê a chave do armazenamento seguro do dispositivo (Android Keystore). Falha vira "sem chave". */
 export async function readKey(provider: AiProvider): Promise<string | null> {
   try {
-    return (await SecureStore.getItemAsync(storageName(provider))) || null;
+    return (await secrets.get(storageName(provider))) || null;
   } catch {
     return null;
   }
@@ -15,7 +15,7 @@ export async function readKey(provider: AiProvider): Promise<string | null> {
 
 export async function writeKey(provider: AiProvider, key: string): Promise<boolean> {
   try {
-    await SecureStore.setItemAsync(storageName(provider), key);
+    await secrets.set(storageName(provider), key);
     return true;
   } catch {
     return false;
@@ -24,7 +24,7 @@ export async function writeKey(provider: AiProvider, key: string): Promise<boole
 
 export async function removeKey(provider: AiProvider): Promise<void> {
   try {
-    await SecureStore.deleteItemAsync(storageName(provider));
+    await secrets.remove(storageName(provider));
   } catch {
     // já não existe
   }

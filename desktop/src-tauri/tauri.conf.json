@@ -4,7 +4,8 @@
   "version": "2.46.0",
   "identifier": "com.edi.mojidojo",
   "build": {
-    "frontendDist": "../dist"
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "cd .. && npm run build:web"
   },
   "app": {
     "windows": [
@@ -45,6 +46,31 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "publisher": "EdineiMZ",
+    "copyright": "© Moji Dojo — licença MIT",
+    "category": "Education",
+    "shortDescription": "Aprenda a escrever e ler japonês, com revisão espaçada.",
+    "longDescription": "O Moji Dojo ensina hiragana, katakana e kanji com desenho conferido, revisão espaçada, vocabulário, gramática, escuta e digitação. Funciona sem internet.",
+    "licenseFile": "installer/LICENCA.txt",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "PortugueseBR"
+        ],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "startMenuFolder": "Moji Dojo",
+        "compression": "lzma"
+      }
+    },
+    "resources": {
+      "resources/voicevox/": "voicevox/"
+    }
   }
 }

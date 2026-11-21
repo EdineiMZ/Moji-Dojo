@@ -16,6 +16,8 @@ import { ChestHost } from '@/features/journey/ui/ChestHost';
 import { ToastHost } from '@/features/journey/ui/ToastHost';
 import { useAiQueueSync } from '@/features/ai/useAiQueueSync';
 import { useReminderSync } from '@/features/reminders/useReminderSync';
+import { desktopApp } from '@/platform/desktopApp';
+import { useDesktopPrefs } from '@/platform/desktopPrefs';
 import { useLeechTrend } from '@/features/review/useLeechTrend';
 import { remainingLoadingMs } from '@/lib/loading';
 import { useProgressStore } from '@/store';
@@ -85,6 +87,11 @@ function ThemedStack() {
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
   useReminderSync();
+  // Windows: avisa o app nativo se a janela deve ficar na bandeja ao fechar (a escolha fica guardada).
+  const closeToTray = useDesktopPrefs((s) => s.closeToTray);
+  useEffect(() => {
+    void desktopApp.setCloseToTray(closeToTray).catch(() => undefined);
+  }, [closeToTray]);
   useLeechTrend();
   useWidgetSync();
   useShareReceiver();

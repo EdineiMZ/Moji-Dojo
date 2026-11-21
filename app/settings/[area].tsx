@@ -10,6 +10,7 @@ import { DisplaySettingsCard } from '@/features/progress/DisplaySettingsCard';
 import { FeedbackSettingsCard } from '@/features/progress/FeedbackSettingsCard';
 import { ThemeSettingsCard } from '@/features/progress/ThemeSettingsCard';
 import { ResetCard } from '@/features/progress/ResetCard';
+import { DesktopOptionsCard } from '@/features/reminders/DesktopOptionsCard';
 import { RemindersCard } from '@/features/reminders/RemindersCard';
 import { ReviewSettingsCard } from '@/features/review/ReviewSettingsCard';
 import { AREAS, isArea, type SettingsArea } from '@/features/settings/areas';
@@ -31,6 +32,7 @@ function Content({ area }: { area: SettingsArea }) {
       return (
         <>
           <RemindersCard />
+          <DesktopOptionsCard />
           <WidgetCard />
         </>
       );

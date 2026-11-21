@@ -1,3 +1,4 @@
+import { platformFetch } from '@/platform/http';
 import { useEffect } from 'react';
 import { useAiStore, useSettingsStore } from '@/store';
 import { askAi, DEFAULT_TIMEOUT_MS, type AiDeps, type AskOptions } from './client';
@@ -5,7 +6,7 @@ import { readKey, useAiKeys } from './keyStore';
 
 /** As ligações reais do cliente de IA: rede, armazenamento seguro, preferências e cache do app. */
 export const productionDeps: AiDeps = {
-  fetch: (url, init) => fetch(url, init),
+  fetch: (url, init) => platformFetch(url, init),
   getKey: readKey,
   settings: () => useSettingsStore.getState().ai,
   usage: () => useSettingsStore.getState().aiUsage,

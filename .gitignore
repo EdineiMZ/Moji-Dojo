@@ -46,3 +46,6 @@ scripts/verify-japanese/cache.json
 # Motor do VOICEVOX para o app de Windows (gerado por npm run voicevox:windows)
 /desktop/src-tauri/resources/voicevox/*
 !/desktop/src-tauri/resources/voicevox/.gitkeep
+
+# Gerado por scripts/desktop/prepare.mjs
+/desktop/src-tauri/installer/

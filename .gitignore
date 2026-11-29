@@ -51,3 +51,6 @@ scripts/verify-japanese/cache.json
 /desktop/src-tauri/installer/
 /desktop/src-tauri/resources/sentences.db
 /desktop/src-tauri/resources/licenses/
+
+# Instaladores e APKs gerados localmente (grandes; vão para o release, não para o git)
+/versoes/

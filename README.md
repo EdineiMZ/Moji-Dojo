@@ -79,6 +79,8 @@ A versão mais recente fica na aba **[Releases](https://github.com/EdineiMZ/Moji
 
 ## Moji Dojo para Windows
 
+> **Em breve:** a versão para Windows está pronta no código, mas o instalador ainda **não foi publicado**. Por enquanto, a página de Releases só tem o APK para Android. Quem quiser testar antes pode [gerar o instalador a partir do código](#app-de-windows).
+
 O mesmo app, agora também no computador, com barra lateral, atalhos de teclado e instalador próprio. O progresso é o mesmo: dá para levar do celular para o PC e de volta.
 
 | | |
@@ -87,7 +89,7 @@ O mesmo app, agora também no computador, com barra lateral, atalhos de teclado 
 | **Espaço** | Cerca de 145 MB instalado. Cada voz de anime baixada (opcional) ocupa de 55 a 65 MB |
 | **Administrador** | Não precisa: o instalador é por usuário |
 
-**Instalando**
+**Instalando** (quando o instalador for publicado)
 
 1. Na página de [Releases](https://github.com/EdineiMZ/Moji-Dojo/releases/latest), baixe `Moji Dojo_<versão>_x64-setup.exe`.
 2. Abra o arquivo. Se o Windows mostrar **"O Windows protegeu o seu computador"** (SmartScreen), clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o instalador **não tem assinatura de código** (um certificado pago); o conteúdo é o código deste repositório, e você pode conferir o SHA-256 nas notas da versão.

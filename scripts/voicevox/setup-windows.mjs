@@ -53,9 +53,14 @@ function copyDir(from, to) {
   }
 }
 
+/** Ambiente sem PSModulePath: chamado a partir do PowerShell 7 (é o caso do CI), o 5.1 herdaria os módulos do 7 e o Expand-Archive falharia. */
+function windowsPowerShellEnv() {
+  return Object.fromEntries(Object.entries(process.env).filter(([key]) => key.toLowerCase() !== 'psmodulepath'));
+}
+
 function extractZip(zip, into) {
   mkdirSync(into, { recursive: true });
-  run('powershell', ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${into}' -Force`]);
+  run('powershell', ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${into}' -Force`], { env: windowsPowerShellEnv() });
 }
 
 function extractTgz(tgz, into) {

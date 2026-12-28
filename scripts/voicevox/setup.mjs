@@ -38,6 +38,11 @@ function run(file, fileArgs, options = {}) {
   if (result.status !== 0) throw new Error(`${file} terminou com erro (${result.status ?? result.error?.message}).`);
 }
 
+/** Ambiente sem PSModulePath: chamado a partir do PowerShell 7 (é o caso do CI), o 5.1 herdaria os módulos do 7 e o Expand-Archive falharia. */
+function windowsPowerShellEnv() {
+  return Object.fromEntries(Object.entries(process.env).filter(([key]) => key.toLowerCase() !== 'psmodulepath'));
+}
+
 /** O AAR do VOICEVOX CORE, num repositório Maven local que o Gradle do módulo enxerga. */
 async function libs() {
   const mavenDir = join(moduleDir, 'maven');
@@ -51,7 +56,7 @@ async function libs() {
   await download(`${release}/java_packages.zip`, zip);
   mkdirSync(mavenDir, { recursive: true });
   if (process.platform === 'win32') {
-    run('powershell', ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${mavenDir}' -Force`]);
+    run('powershell', ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${mavenDir}' -Force`], { env: windowsPowerShellEnv() });
   } else {
     run('unzip', ['-o', '-q', zip, '-d', mavenDir]);
   }

@@ -25,9 +25,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -56,6 +56,10 @@ jobs:
 
       - name: Preparar o instalador (licenças, motor do VOICEVOX e banco de frases)
         run: npm run desktop:prepare
+
+      # Antes dos testes do Rust: o generate_context!() do Tauri só compila com o desktop/dist já gerado.
+      - name: Export web (o que o app de Windows empacota)
+        run: npm run build:web
 
       - name: Testes do Rust
         working-directory: desktop/src-tauri

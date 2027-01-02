@@ -5,7 +5,7 @@
   "dependencies": {
     "@expo-google-fonts/m-plus-rounded-1c": "^0.4.4",
     "@expo/metro-runtime": "~57.0.18",
-    "@tauri-apps/api": "^2.12.5",
+    "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-autostart": "^2.7.0",
     "@tauri-apps/plugin-dialog": "^2.8.4",
     "@tauri-apps/plugin-fs": "^2.7.1",
